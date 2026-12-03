@@ -727,11 +727,10 @@ body.editing { padding-bottom: 7rem; }
     <svg class="audit-arrows" id="auditArrows" aria-hidden="true"></svg>
   </div>
 
-  <!-- The button opens Calendly and a message form; the link below goes to the service page. -->
+  <!-- Calendly and a message form, always open at the foot of the review. -->
   <div class="audit-cta-wrap">
     <p class="audit-cta-lead">For a full website review, and if you&rsquo;d like help rewriting, get in touch.</p>
-    <button type="button" class="audit-cta" id="auditCta" aria-expanded="false" aria-controls="auditBooking"><span class="audit-cta-carets audit-cta-carets--in" aria-hidden="true"><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span><span>Get Pen to spruce this up</span><span class="audit-cta-carets audit-cta-carets--out" aria-hidden="true"><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span></button>
-    <div class="audit-booking" id="auditBooking" hidden>
+    <div class="audit-booking" id="auditBooking">
       <div class="booking-col">
         <p class="service-cta">Interested? Let's have a chat!</p>
         <div class="calendly-inline-widget" data-url="https://calendly.com/penelopesaintgeorge/20min" style="min-width:320px;height:700px;"></div>
@@ -760,19 +759,20 @@ body.editing { padding-bottom: 7rem; }
     <p><a class="audit-more" href="../website-copywriting/">Read more about website copywriting</a></p>
   </div>
   <script>
-    // Open and close the booking panel. Calendly's script loads the first time it opens.
+    // Calendly and the message form sit open at the foot of every review.
+    // Calendly's script loads once the reader scrolls near it.
     (() => {
-      const button = document.getElementById('auditCta');
       const panel = document.getElementById('auditBooking');
       document.getElementById('ctaReview').value = location.href.split('?')[0];
-      button.addEventListener('click', () => {
-        const open = panel.hidden;
-        panel.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        if (open && !document.getElementById('calendlyScript')) {
-          document.head.append(Object.assign(document.createElement('script'), { id: 'calendlyScript', src: 'https://assets.calendly.com/assets/external/widget.js', async: true }));
-        }
-      });
+      const load = () => {
+        if (document.getElementById('calendlyScript')) return;
+        document.head.append(Object.assign(document.createElement('script'), { id: 'calendlyScript', src: 'https://assets.calendly.com/assets/external/widget.js', async: true }));
+      };
+      if (!('IntersectionObserver' in window)) return load();
+      const watch = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { watch.disconnect(); load(); }
+      }, { rootMargin: '800px 0px' });
+      watch.observe(panel);
     })();
   </script>
 </section>
