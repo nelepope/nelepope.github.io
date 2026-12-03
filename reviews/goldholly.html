@@ -622,6 +622,12 @@ body.editing { padding-bottom: 7rem; }
   .audit-optin label, .audit-optin { min-height: 44px; }
 }
 </style>
+<style>
+/* This page's heading: small site name above, italic turn. */
+.audit-site { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 1.4rem; overflow-wrap: anywhere; }
+.audit-title { max-width: 24ch; text-wrap: balance; }
+.audit-title em { font-family: var(--serif); font-style: italic; color: var(--ink-mid); }
+</style>
 </head>
 <body>
 
@@ -686,7 +692,8 @@ body.editing { padding-bottom: 7rem; }
 </section>
 
 <section class="audit-results" id="auditResults" hidden>
-  <h1 class="audit-title"><span id="auditSite"></span><br>3 things that are working and 3 things that aren&rsquo;t</h1>
+  <p class="audit-site" id="auditSite"></p>
+  <h1 class="audit-title">3 things that are working, <em>and 3 that aren&rsquo;t</em></h1>
   <p class="audit-emailed" id="auditEmailed" hidden></p>
   <div class="audit-main" id="auditMain" hidden></div>
 
