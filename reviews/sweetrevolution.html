@@ -490,6 +490,9 @@ button.audit-cta { background: none; border: none; padding: 0; font-family: inhe
 .audit-toc a:hover { color: var(--headline); }
 .audit-toc a.active { color: var(--headline); border-left-color: var(--headline); }
 .audit-toc li[hidden] { display: none; }
+.audit-toc .audit-toc-cta { display: block; margin-top: 1.75rem; padding: 0.8rem 1rem; border: 0; background: var(--headline); color: var(--paper); font-size: 0.8rem; line-height: 1.45; text-align: center; text-decoration: none; transition: opacity 0.2s; }
+.audit-toc .audit-toc-cta:hover { color: var(--paper); opacity: 0.85; }
+#auditBooking { scroll-margin-top: 7rem; }
 
   .nav-name img { display: block; height: 1.7rem; width: auto; }
   .nav-links a.nav-audit { color: var(--coral); }
@@ -683,7 +686,7 @@ body.editing { padding-bottom: 7rem; }
 </section>
 
 <section class="audit-results" id="auditResults" hidden>
-  <h1 class="audit-title"><span id="auditSite"></span> - what&rsquo;s working, and what isn&rsquo;t</h1>
+  <h1 class="audit-title"><span id="auditSite"></span><br>What&rsquo;s working, and what isn&rsquo;t</h1>
   <p class="audit-emailed" id="auditEmailed" hidden></p>
   <div class="audit-main" id="auditMain" hidden></div>
 
@@ -696,6 +699,7 @@ body.editing { padding-bottom: 7rem; }
       <li><a href="#whats-holding-it-back">What&rsquo;s holding it back</a></li>
       <li><a href="#auditSmallFixesWrap">Quick fixes</a></li>
     </ol>
+    <a class="audit-toc-cta" href="#auditBooking">For a full website review, get in touch below</a>
   </nav>
   <div class="audit-lists">
     <h2 class="audit-heading" id="whats-working">What's working</h2>
@@ -716,7 +720,7 @@ body.editing { padding-bottom: 7rem; }
     // The menu: hide a link when its section is hidden (a review with no grammar fixes),
     // and mark the section being read.
     (() => {
-      const links = [...document.querySelectorAll('#auditToc a')];
+      const links = [...document.querySelectorAll('#auditToc ol a')];
       const update = () => {
         let current = null;
         links.forEach(a => {
