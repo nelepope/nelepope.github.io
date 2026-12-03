@@ -405,6 +405,8 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 .audit-item::before { position: absolute; left: 0; top: 1.25rem; font-family: var(--serif); font-style: italic; font-size: 2.1rem; line-height: 1.1; color: var(--headline); }
 .audit-issues .audit-item { counter-increment: audit; }
 .audit-issues .audit-item::before { content: counter(audit); color: var(--coral); }
+/* Readers see the top three issues; edit mode still shows them all, so Move up picks the three. */
+body:not(.editing) .audit-issues .audit-item:nth-child(n+4) { display: none; }
 .audit-strengths .audit-item::before { content: '\2726'; font-style: normal; font-size: 1rem; line-height: 1.9; }
 .audit-item h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.5rem); line-height: 1.25; color: var(--headline); margin-bottom: 0.6rem; }
 /* Solance has a much smaller x-height than Jost, so font-size-adjust brings the quote up to
