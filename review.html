@@ -693,7 +693,7 @@ body.editing { padding-bottom: 7rem; }
     <ol>
       <li><a href="#whats-working">What&rsquo;s working</a></li>
       <li><a href="#whats-holding-it-back">What&rsquo;s holding it back</a></li>
-      <li><a href="#auditSmallFixesWrap">Grammar fixes</a></li>
+      <li><a href="#auditSmallFixesWrap">Quick fixes</a></li>
     </ol>
   </nav>
   <div class="audit-lists">
@@ -706,7 +706,7 @@ body.editing { padding-bottom: 7rem; }
     <!-- Typos, spelling and punctuation, each with a snapshot of where it is on the page
          (reviews saved before version 4 may have fixes with no box, and so no snapshot). -->
     <div class="audit-small-fixes-wrap" id="auditSmallFixesWrap" hidden>
-      <h2 class="audit-heading">Grammar fixes</h2>
+      <h2 class="audit-heading">Quick fixes</h2>
       <ul class="audit-list audit-small-fixes" id="auditSmallFixes"></ul>
     </div>
   </div>
@@ -887,7 +887,7 @@ body.editing { padding-bottom: 7rem; }
         items: [
           ...review.issues.map((item, index) => ({ ...item, kind: 'issue', label: String(index + 1), list: 'issues', index })),
           ...review.strengths.map((item, index) => ({ ...item, kind: 'strength', label: '\u2726', list: 'strengths', index })),
-          ...review.smallFixes.map((item, index) => ({ ...item, title: 'Grammar fix', kind: 'fix', label: '\u270e', list: 'smallFixes', index })),
+          ...review.smallFixes.map((item, index) => ({ ...item, title: 'Quick fix', kind: 'fix', label: '\u270e', list: 'smallFixes', index })),
         ].filter(item => item.box && !item.noImage),
       };
       renderMain(review.mainComment);
@@ -1161,7 +1161,7 @@ body.editing { padding-bottom: 7rem; }
     const EDIT_FIELDS = {
       issues: { name: 'Issue', fields: [['title', 'Headline'], ['quote', 'Quote from their page'], ['problem', 'What’s wrong', 7]] },
       strengths: { name: 'Strength', fields: [['title', 'Headline'], ['quote', 'Quote from their page'], ['why', 'Why it works', 7]] },
-      smallFixes: { name: 'Grammar fix', fields: [['quote', 'Quote from their page'], ['note', 'The fix', 3]] },
+      smallFixes: { name: 'Quick fix', fields: [['quote', 'Quote from their page'], ['note', 'The fix', 3]] },
       main: { name: 'Main comment', fields: [['text', 'Opening', 6], ['points', 'Bullet points (one per line)', 4], ['after', 'After the bullets', 3]] },
     };
 
@@ -1185,7 +1185,7 @@ body.editing { padding-bottom: 7rem; }
           <button type="button" data-add="main">Main comment</button>
           <button type="button" data-add="issues">+ Issue</button>
           <button type="button" data-add="strengths">+ Strength</button>
-          <button type="button" data-add="smallFixes">+ Grammar fix</button>
+          <button type="button" data-add="smallFixes">+ Quick fix</button>
           <button type="button" id="editShot">Replace screenshot</button>
           <span class="edit-status" id="editStatus" role="status">Click any note to change it. To move a box, drag it on the full screenshot at the bottom.</span>
           <button type="button" class="edit-save" id="editSave">Save as page</button>
