@@ -421,6 +421,7 @@ body:not(.editing) .audit-issues .audit-item:nth-child(n+4) { display: none; }
 }
 .audit-small-fixes .audit-quote { margin-bottom: 0.25rem; }
 .audit-cta-wrap { margin-top: 4rem; padding-top: 3rem; border-top: 0.5px solid var(--rule); text-align: center; }
+.audit-cta-lead { max-width: 34rem; margin: 0 auto 1.75rem; font-size: 1.05rem; line-height: 1.7; color: var(--ink-mid); }
 .audit-cta { display: inline-flex; align-items: center; gap: 0.9em; font-size: clamp(0.78rem, 1.4vw, 1.25rem); font-style: italic; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--headline); text-decoration: none; }
 .audit-cta-carets { display: inline-flex; flex: none; transition: transform 0.35s var(--ease-out); }
 .audit-cta-carets svg { width: 0.5em; height: 0.95em; }
@@ -728,6 +729,7 @@ body.editing { padding-bottom: 7rem; }
 
   <!-- The button opens Calendly and a message form; the link below goes to the service page. -->
   <div class="audit-cta-wrap">
+    <p class="audit-cta-lead">For a full website review, and if you&rsquo;d like help rewriting, get in touch.</p>
     <button type="button" class="audit-cta" id="auditCta" aria-expanded="false" aria-controls="auditBooking"><span class="audit-cta-carets audit-cta-carets--in" aria-hidden="true"><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span><span>Get Pen to spruce this up</span><span class="audit-cta-carets audit-cta-carets--out" aria-hidden="true"><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span></button>
     <div class="audit-booking" id="auditBooking" hidden>
       <div class="booking-col">
