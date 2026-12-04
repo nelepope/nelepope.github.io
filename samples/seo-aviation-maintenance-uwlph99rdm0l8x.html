@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predictive maintenance in aviation SEO blog — Penelope Saint-George</title>
+<meta name="author" content="Saint-George">
+<meta name="theme-color" content="#fff9f5">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+@font-face { font-family: 'Solance Serif'; src: url('/fonts/solance-regular.woff2') format('woff2'), url('/fonts/solance-regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Solance Serif'; src: url('/fonts/solance-light-italic.woff2') format('woff2'), url('/fonts/solance-light-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Solance Serif'; src: url('/fonts/solance-light.woff2') format('woff2'), url('/fonts/solance-light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Solance Serif'; src: url('/fonts/solance-light-italic.woff2') format('woff2'), url('/fonts/solance-light-italic.woff') format('woff'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Solance Light'; src: url('/fonts/solance-light.woff2') format('woff2'), url('/fonts/solance-light.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Solance Light'; src: url('/fonts/solance-light-italic.woff2') format('woff2'), url('/fonts/solance-light-italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --gutter: clamp(1.5rem, 5vw, 4rem);
+  --coral: #d44237;
+  --ink: #1a1814; --ink-mid: #5a5751; --ink-light: #9a9690;
+  --paper: #fff9f5; --paper-warm: #f3f0e8; --paper-deep: #ece9e0;
+  --rule: rgba(26,24,20,0.1); --accent: #9a9690; --headline: #2d6a35; --headline-deep: #1f4a27; --serif-light: 'Solance Light', Georgia, serif;
+  --serif: 'Solance Serif', Georgia, serif;
+  --sans: 'Jost', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html { font-size: 16px; scroll-behavior: smooth; }
+body { background-color: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.7; min-height: 100vh; }
+::selection { background: var(--headline); color: var(--paper); }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1.05rem var(--gutter); border-bottom: 0.5px solid var(--rule); position: sticky; top: 0; background: rgba(255,249,245,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 100; transition: box-shadow 0.3s; }
+nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,0.04); }
+.nav-name { font-family: var(--sans); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); text-decoration: none; }
+.nav-name-short { display: none; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; flex-wrap: wrap; justify-content: flex-end; row-gap: 0.35rem; }
+.nav-links a { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--headline); text-decoration: none; transition: color 0.2s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 0.5px; background: var(--ink); transition: width 0.3s var(--ease-out); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a:hover::after { width: 100%; }
+.progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--headline); width: 0%; z-index: 200; transition: width 0.1s linear; }
+.essay-header { max-width: 720px; margin: 0 auto; padding: 6rem 2rem 3rem; text-align: left; }
+.essay-meta { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 2rem; }
+.essay-meta .tag { color: var(--headline); }
+.essay-meta span + span { position: relative; }
+.essay-meta span + span::before { content: '·'; position: absolute; left: -1rem; color: var(--ink-light); }
+.essay-title { font-family: var(--serif-light); font-style: italic; font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 400; line-height: 1.1; color: var(--headline-deep); margin-bottom: 1.5rem; letter-spacing: -0.01em; }
+.essay-title em { font-style: inherit; color: inherit; }
+.essay-dek { font-family: var(--serif); font-style: italic; font-size: 1.35rem; font-weight: 300; color: var(--ink-mid); line-height: 1.45; max-width: 620px; }
+.essay-byline { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 0.5px solid var(--rule); display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); }
+.essay-byline strong { color: var(--ink); font-weight: 400; letter-spacing: 0.14em; }
+.essay-body { max-width: 660px; margin: 0 auto; padding: 1rem 2rem 5rem; font-size: 1.075rem; line-height: 1.85; color: var(--ink); }
+.essay-body p { margin-bottom: 1.4em; font-weight: 300; }
+.essay-body p.dropcap::first-letter { font-family: var(--serif); font-weight: 300; font-size: 4.5em; float: left; line-height: 0.85; margin: 0.1em 0.12em 0 -0.04em; color: var(--headline); }
+.essay-body h2 { font-family: var(--serif-light); font-weight: 400; font-size: 1.85rem; line-height: 1.2; color: var(--ink); margin: 3.5rem 0 1.5rem; letter-spacing: -0.005em; }
+.essay-body h2 em { font-style: italic; color: var(--ink-mid); }
+.essay-body h3 { font-family: var(--sans); font-weight: 400; font-size: 0.72rem; line-height: 1.4; color: var(--headline); margin: 2.25rem 0 0.6rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.essay-lead-image { max-width: 640px; margin: 1.5rem auto 3.5rem; padding: 0 2rem; }
+.essay-lead-image img { width: 100%; display: block; background: var(--paper-deep); aspect-ratio: 3 / 4; object-fit: cover; }
+.essay-lead-image figcaption { margin-top: 0.85rem; font-family: var(--serif); font-style: italic; font-size: 0.88rem; color: var(--ink-light); text-align: center; }
+.essay-body blockquote { margin: 2.25rem 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 1px solid var(--accent); font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.5; color: var(--ink-mid); font-weight: 300; }
+.essay-body blockquote cite { display: block; margin-top: 0.85rem; font-family: var(--sans); font-style: normal; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); }
+.essay-body a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); transition: text-decoration-color 0.2s; }
+.essay-body a:hover { text-decoration-color: var(--ink); }
+.essay-body em { font-style: italic; }
+.essay-body strong { font-weight: 400; color: var(--ink); }
+.section-break { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 3rem 0; color: var(--ink-light); }
+.section-break::before, .section-break::after { content: ''; width: 40px; height: 0.5px; background: var(--rule); }
+.section-break span { font-family: var(--serif); font-size: 1rem; opacity: 0.6; letter-spacing: 0.2em; }
+.essay-end { max-width: 660px; margin: 0 auto; padding: 0 2rem 4rem; text-align: center; }
+.essay-end-glyph { font-family: var(--serif); font-size: 1.5rem; color: var(--ink-light); letter-spacing: 0.5em; margin-bottom: 3rem; }
+.essay-nav { border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; margin: 0 auto; max-width: 660px; padding: 0 2rem; }
+.essay-nav a { padding: 2rem 0; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); text-decoration: none; transition: color 0.2s, gap 0.3s var(--ease-out); display: inline-flex; align-items: center; gap: 0.65rem; }
+.essay-nav a:first-child { justify-content: flex-start; }
+.essay-nav a:last-child  { justify-content: flex-end; }
+.essay-nav a:hover { color: var(--ink); gap: 1rem; }
+footer { border-top: 0.5px solid var(--rule); padding: 2.25rem var(--gutter); display: flex; justify-content: space-between; align-items: center; }
+footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
+.footer-links { display: flex; gap: 2.25rem; list-style: none; }
+.footer-links a { font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--headline); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--ink-mid); }
+@media (max-width: 980px) {
+  nav { padding: 1.25rem var(--gutter); }
+  .nav-links { gap: 1.2rem; }
+  .nav-links a { font-size: 0.62rem; letter-spacing: 0.12em; }
+  .essay-header { padding: 3.5rem var(--gutter) 2rem; }
+  .essay-meta { font-size: 0.58rem; gap: 0.6rem 1.25rem; margin-bottom: 1.5rem; }
+  .essay-meta span + span::before { left: -0.85rem; }
+  .essay-title { font-size: clamp(2rem, 8vw, 3rem); }
+  .essay-dek { font-size: 1.15rem; }
+  .essay-byline { font-size: 0.62rem; margin-top: 2rem; flex-wrap: wrap; gap: 0.5rem 1rem; }
+  .essay-body { padding: 1rem 1.5rem 3.5rem; font-size: 1.025rem; line-height: 1.8; }
+  .essay-body p.dropcap::first-letter { font-size: 4em; }
+  .essay-body h2 { font-size: 1.6rem; margin: 3rem 0 1.2rem; }
+  .essay-body h3 { font-size: 0.68rem; margin: 2rem 0 0.5rem; }
+  .essay-end { padding: 0 1.5rem 2.5rem; }
+  .essay-nav { padding: 0 1.5rem; }
+  .essay-nav a { padding: 1.5rem 0; font-size: 0.6rem; letter-spacing: 0.14em; }
+  footer { padding: 1.75rem var(--gutter); flex-direction: column; gap: 1.25rem; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; gap: 1rem 1.75rem; }
+}
+@media (max-width: 560px) {
+  nav { padding: 1rem var(--gutter); }
+  .nav-links { gap: 0.85rem; }
+  .nav-links a { font-size: 0.56rem; letter-spacing: 0.1em; }
+  .nav-name { font-size: 0.85rem; letter-spacing: 0.22em; }
+  .nav-name-full { display: none; }
+  .nav-name-short { display: inline; }
+  .essay-header { padding: 2.75rem 1.25rem 1.5rem; }
+  .essay-title { font-size: 2rem; line-height: 1.1; }
+  .essay-dek { font-size: 1.05rem; }
+  .essay-body { padding: 0.75rem 1.25rem 3rem; font-size: 0.95rem; line-height: 1.75; }
+  .essay-body p.dropcap::first-letter { font-size: 3.5em; }
+  .essay-body h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
+  .essay-body h3 { font-size: 0.64rem; }
+  .essay-end { padding: 0 1.25rem 2rem; }
+  .essay-nav { padding: 0 1.25rem; grid-template-columns: 1fr; }
+  .essay-nav a { padding: 1.25rem 0; }
+  .essay-nav a:last-child { justify-content: flex-start; border-top: 0.5px solid var(--rule); }
+}
+@media (hover: none), (pointer: coarse) {
+  body { cursor: auto; }
+}
+
+/* Mobile menu */
+.nav-toggle { display: none; }
+@media (max-width: 600px) {
+  #mainNav { position: sticky; top: 0; align-items: center; }
+  #mainNav .nav-name { white-space: nowrap; }
+  .nav-toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; margin-right: -8px; padding: 0 8px; background: none; border: 0; cursor: pointer; }
+  .nav-toggle span { display: block; height: 1px; background: var(--headline); transition: transform 0.3s var(--ease-out), opacity 0.2s; }
+  #mainNav.open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  #mainNav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  #mainNav.open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  #mainNav .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; row-gap: 0; padding: 0.25rem var(--gutter) 0.75rem; background: var(--paper); border-bottom: 0.5px solid var(--rule); box-shadow: 0 12px 24px rgba(26,24,20,0.06); }
+  #mainNav.open .nav-links { display: flex; }
+  #mainNav .nav-links a { display: block; padding: 0.9rem 0; font-size: 0.78rem; letter-spacing: 0.16em; border-bottom: 0.5px solid var(--rule); }
+  #mainNav .nav-links li:last-child a { border-bottom: 0; }
+  #mainNav .nav-links a::after { display: none; }
+}
+
+  .nav-name img { display: block; height: 1.7rem; width: auto; }
+  .nav-links a.nav-audit { color: var(--coral); }
+  .nav-links a.nav-audit::after { background: var(--coral); }
+  @media (max-width: 560px) { .nav-name img { height: 1.45rem; } }
+
+/* DARK MODE */
+:root[data-theme="dark"] {
+  --ink: #f4f2f0;
+  --ink-mid: #bdbab6;
+  --ink-light: #8f8f8f;
+  --paper: #201f22;
+  --paper-warm: #262626;
+  --paper-deep: #2b2b2b;
+  --rule: rgba(255,255,255,0.16);
+  --accent: #8f8f8f;
+  --headline: #ffffff;
+  --headline-deep: #ffffff;
+  --sage: #aaaaaa;
+  --band: #424242;
+  --coral: #e08a79;
+}
+:root[data-theme="dark"] nav,
+:root[data-theme="dark"] body > nav { background: rgba(32,31,34,0.9); background-color: rgba(32,31,34,0.9); }
+:root[data-theme="dark"] .nav-name img { filter: brightness(0) invert(1); }
+/* the section headings read in coral against the dark page */
+:root[data-theme="dark"] .essay-body h2 { color: var(--coral); }
+:root[data-theme="dark"] .hero-o-star { color: var(--coral); }
+:root[data-theme="dark"] .booking .booking-col + .booking-col { border-left-color: var(--rule); }
+:root[data-theme="dark"] .skel-standout { border-top-color: rgba(224,138,121,0.4); border-bottom-color: rgba(224,138,121,0.4); }
+:root[data-theme="dark"] .u-pink { text-decoration-color: rgba(224,138,121,0.6); }
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea { background: transparent; color: var(--ink); }
+:root[data-theme="dark"] select option { background: #201f22; color: #f4f2f0; }
+
+.theme-toggle {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.theme-toggle:hover { color: var(--headline); }
+
+@media (max-width: 760px) {
+  #mainNav .nav-links .theme-toggle,
+  nav .nav-links .theme-toggle { display: block; width: 100%; padding: 0.9rem 0; font-size: 0.78rem; letter-spacing: 0.16em; text-align: left; }
+}
+
+/* sample pages */
+.brief-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin: 0 0 -1rem !important; }
+.essay-body .brief-label + h2 { margin-top: 1.5rem; }
+.brief { background: var(--paper-warm); border-left: 1px solid var(--headline); padding: 1.25rem 1.5rem; margin: 0 0 2.5rem; font-size: 0.92rem; line-height: 1.6; }
+.brief dt { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); margin-top: 0.9rem; font-weight: 400; }
+.brief dt:first-child { margin-top: 0; }
+.brief dd { margin: 0.15rem 0 0; }
+.sample-note { font-size: 0.9rem; color: var(--ink-mid); border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); padding: 1rem 0; margin-bottom: 3rem; }
+.sample-note p { margin: 0 !important; }
+.essay-body .copy-h2 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.3; color: var(--ink); text-transform: none; letter-spacing: 0; margin: 2.5rem 0 1rem; }
+.essay-body .copy-h3 { font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.5; color: var(--ink); margin: 1.75rem 0 0.4rem; }
+.essay-body ul { margin: 0 0 1.4em 1.2em; }
+.essay-body li { margin-bottom: 0.35em; font-weight: 300; }
+.essay-body ul.stars { list-style: none; margin-left: 0; }
+.essay-body ul.stars li { padding-left: 1.4em; position: relative; }
+.essay-body ul.stars li::before { content: '★'; position: absolute; left: 0; color: var(--headline); font-size: 0.8em; top: 0.2em; }
+.placeholder { font-family: var(--serif); font-style: italic; color: var(--ink-light); }
+.placeholder::before { content: '['; } .placeholder::after { content: ']'; }
+.word-list { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink-mid); }
+.word-list.small { font-family: var(--sans); font-style: normal; font-size: 0.85rem; line-height: 1.9; }
+.persona { margin: 1.5rem 0 2.5rem; padding-left: 1.25rem; border-left: 0.5px solid var(--rule); }
+.persona-name { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--headline); margin-bottom: 0.75rem !important; }
+.table-wrap { overflow-x: auto; margin: 0 0 2rem; }
+table.voice { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.55; }
+table.voice th { text-align: left; font-weight: 400; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); padding: 0 0.75rem 0.6rem 0; border-bottom: 0.5px solid var(--rule); }
+table.voice td { vertical-align: top; padding: 0.85rem 0.75rem 0.85rem 0; border-bottom: 0.5px solid var(--rule); }
+table.voice td:first-child { font-family: var(--serif); font-style: italic; color: var(--ink); white-space: nowrap; }
+.sample-list a { color: var(--headline); }
+
+/* plain light look for sample pages */
+:root, :root[data-theme="dark"] { --paper: #ffffff; --paper-warm: #f5f5f5; --ink: #1a1a1a; --ink-mid: #333333; --ink-light: #666666; --headline: #1a1a1a; --headline-deep: #1a1a1a; --coral: #1a1a1a; --rule: rgba(0,0,0,0.12); }
+body { background: #ffffff; color: #1a1a1a; }
+nav, body > nav { background: #ffffff !important; }
+.nav-name img { filter: brightness(0) !important; }
+.progress, .theme-toggle { display: none !important; }
+.essay-body p.dropcap::first-letter { all: unset; }
+.essay-body h2, .essay-body h2 em { color: #1a1a1a !important; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" hidden></div>
+
+<nav id="mainNav">
+  <a href="/" class="nav-name" aria-label="Penelope Saint-George"><img src="/Pics/psg-monogram-green.png" alt="Penelope Saint-George"></a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/writing.html">Writing</a></li>
+    <li><a href="/website-copywriting/">Services</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="essay-header">
+  <p class="essay-meta">
+    <span class="tag">SEO blog</span>
+    <span>Aviation</span>
+  </p>
+  <h1 class="essay-title">What is predictive maintenance<br><em>in aviation?</em></h1>
+  <p class="essay-dek">An educational article for an aviation cleaning products brand, written for MRO teams and airline maintenance managers.</p>
+  <div class="essay-byline">
+    <span>By <strong>Penelope Saint-George</strong></span>
+    <span>SEO blog sample</span>
+  </div>
+</header>
+
+<article class="essay-body">
+
+  <dl class="brief">
+    <dt>Content type</dt><dd>Educational article</dd>
+    <dt>Meta description</dt><dd>Learn what predictive maintenance in aviation means, how it works, and why clean avionics and instruments are essential to keeping aircraft maintenance data accurate. XXXXXX approved cleaning products support MRO teams worldwide.</dd>
+    <dt>SEO keywords</dt><dd>predictive maintenance in aviation · what is predictive maintenance in aviation · aircraft predictive maintenance · predictive maintenance of aircraft · predictive maintenance for aircraft · predictive aircraft maintenance · airline predictive maintenance · predictive maintenance in aerospace</dd>
+    <dt>Word count</dt><dd>1,651</dd>
+    <dt>Tone</dt><dd>Informative, practical, authoritative</dd>
+    <dt>Goal</dt><dd>Drive organic traffic via search; position XXXXXX as a knowledgeable voice in aviation maintenance; naturally introduce XXXXXX products as part of maintenance best practice</dd>
+    <dt>Audience</dt><dd>MRO teams, airline maintenance managers, cabin crew supervisors, and aviation procurement professionals</dd>
+  </dl>
+
+  <p class="dropcap">When an aircraft component fails unexpectedly, the consequences ripple across operations, possibly resulting in grounded aircraft, delayed flights, increased costs, and, most importantly, safety risks. There is no margin for error.</p>
+  <p>Traditionally, the aviation industry has relied upon reactive and preventive approaches to maintenance. However, these methods alone are insufficient. This is particularly true now as aircraft systems become more digitalised, interconnected, and data-driven, and pressure to maximise uptime and control costs rises.</p>
+  <p>Instead of waiting for breakages or following a fixed schedule regardless of actual condition, aircraft predictive maintenance anticipates issues in advance. This way, intervention can happen at the right moment.</p>
+
+  <h2>What Is Predictive Maintenance?</h2>
+  <p>Predictive maintenance (PdM) of aircraft uses continuous monitoring and analytics to identify signs of developing faults before failures happen. This allows maintenance teams to intervene when a system actually needs attention, rather than responding to breakdowns or providing unnecessary maintenance at scheduled intervals.</p>
+  <p>To understand where PdM fits, it helps to see how it differs from the approaches it is gradually supplementing:</p>
+  <div class="table-wrap"><table class="voice">
+    <tr><th>Approach</th><th>Trigger</th></tr>
+    <tr><td>Reactive</td><td>Fix it after it breaks</td></tr>
+    <tr><td>Preventive</td><td>Fix it on a fixed schedule</td></tr>
+    <tr><td>Predictive</td><td>Fix it when data says it&#x27;s about to fail</td></tr>
+  </table></div>
+  <p>Reactive maintenance addresses failures after they occur, while preventive maintenance relies on fixed schedules. Both approaches remain important, but neither accounts for the actual condition of individual components. Predictive maintenance builds on these methods by using real-time data to identify when intervention is needed.</p>
+
+  <h2>How Predictive Maintenance Works in Aviation</h2>
+  <p>Predictive aircraft maintenance relies on the continuous collection of data from different sources. This includes sensors monitoring temperature, pressure, vibration, electrical load, flight data recorders and aircraft condition monitoring systems (ACMS) that log hundreds of parameters across every flight cycle.</p>
+  <p>Analytics platforms then process this data by mapping it against statistical models to identify patterns that indicate wear, fatigue, or other developing faults.</p>
+  <p>As a result, airlines and MRO teams have a real-time, detailed picture of the aircraft&#x27;s condition. This gives maintenance teams the insights to schedule interventions based on need, reducing unnecessary work without letting developing faults go undetected.</p>
+
+  <h3>Key Technologies Behind Predictive Maintenance for Aircraft</h3>
+  <p>Predictive maintenance in aviation relies on a combination of sensing, data processing, and simulation technologies that work together to monitor aircraft condition and identify early signs of failure.</p>
+  <p>These technologies are typically grouped into four core pillars:</p>
+  <ul>
+    <li><strong>IoT (Internet of Things) sensors:</strong> Continuously monitor aircraft engines, hydraulics, landing gear, and avionics.</li>
+    <li><strong>AI &amp; machine learning:</strong> Analyse historical and real-time data to detect anomalies and predict failure timescales with increasing accuracy.</li>
+    <li><strong>Digital twins:</strong> Virtual replicas of physical aircraft components that allow engineers to simulate the effect of continued use.</li>
+    <li><strong>Data analytics platforms:</strong> Combine inputs and analyse data to detect anomalies, predict failures and create maintenance alerts. Examples include Boeing&#x27;s Aeroplane Health Management, Airbus Skywise, and Collins Ascentia.</li>
+  </ul>
+
+  <h3>Aircraft Systems Monitored by Predictive Maintenance</h3>
+  <p>Predictive maintenance in aviation is used across multiple aircraft systems, focusing on components where early signs of failure can be detected and addressed.</p>
+  <p><strong>Engines.</strong> Predictive maintenance is now standard practice for engine monitoring across most major operators. It uses vibration analysis, exhaust gas temperature trends, and oil particle counts to identify compressor degradation, bearing wear, and other developing issues long before failure.</p>
+  <p>Landing Gear Fatigue and wear monitoring track stress accumulation across thousands of cycles, enabling better decisions about overhaul timing.</p>
+  <p>Hydraulic Systems Pressure anomalies and fluid contamination in hydraulic systems are monitored to identify early signs of seal failures and actuator faults.</p>
+  <p>Avionics Performance anomalies, connectivity degradation, and response latency in flight management and communication systems can all be tracked as indicators of developing faults.</p>
+  <p>Structural Components Strain gauges and acoustic sensors detect crack propagation and stress concentrations in airframes.</p>
+  <p>Avionics and structural monitoring are among the fastest-growing areas of predictive maintenance in aviation, as digital systems become more sophisticated and sensor technology matures.</p>
+
+  <h2>Benefits of Predictive Maintenance in Aviation</h2>
+  <p>Predictive maintenance in aviation leads to measurable improvements in safety, reliability, and cost control, though the extent of these benefits depends on how well it is integrated into maintenance processes and day-to-day operations.</p>
+
+  <h3>Flight safety</h3>
+  <p>Predictive maintenance catches faults early, when they can be fixed on the ground rather than discovered in the air. The sooner an anomaly is identified, the more options maintenance teams have: a monitored watch, a planned intervention at a scheduled stop, or a targeted repair before a fault escalates into an unscheduled grounding.</p>
+
+  <h3>Reduction in unplanned downtime</h3>
+  <p>AOG (aircraft on ground) events are among the most disruptive and costly outcomes in airline operations. For operators running mature PdM programmes, unplanned maintenance activity and the disruption it causes can be significantly reduced, resulting in more reliable flight schedules.</p>
+
+  <h3>Cost efficiency and extended component life</h3>
+  <p>Interventions are timed to get the most from every component, replacing parts before they fail but not before they need to be. This is in contrast to preventive maintenance, which carries an inherent cost and labour inefficiency as parts may be replaced well before the end of their useful life. Operators using condition-based monitoring have reported meaningful improvements in aircraft availability as a result.</p>
+
+  <h3>Smarter inventory management</h3>
+  <p>In traditional maintenance, operators are required to have every possible replacement part available in advance. This ties up capital in inventory and storage requirements. But with condition-based monitoring, parts can be ordered when they are required rather than stockpiled just in case.</p>
+
+  <h2>Predictive Maintenance vs. Preventive Maintenance vs. Reactive Maintenance</h2>
+  <p>These three approaches are best used in combination. Understanding the distinctions helps in evaluating where predictive methods can add the most value.</p>
+  <p>Reactive maintenance (fixing on failure) remains appropriate for components for which the cost of failure is low and the risk is acceptable. This approach becomes problematic when applied to systems where failure has safety consequences or where the downstream costs of unplanned repair significantly exceed those of prevention.</p>
+  <p>Preventive maintenance, based on scheduled intervals or usage thresholds, provides significant improvements over purely reactive approaches. The problem is that it assumes all components in a given category are performing equivalently. Maintenance and replacement is often carried out regardless of how an individual component is actually performing. This leads to over-maintenance (replacing parts with remaining useful life) and under-maintenance (replacement at intervals that do not account for components degrading faster than average).</p>
+  <p>Predictive maintenance addresses both problems at once; it avoids unnecessary interventions whilst also catching developing faults that may be missed otherwise. The trade-off is the initial investment required in sensor infrastructure, data integration, and analytics, as well as access to the high-quality historical data that is required to train effective analytics models. Predictive maintenance delivers the greatest return for expensive, safety-critical systems where the cost of failure or unnecessary replacement is significant.</p>
+
+  <h2>Challenges of Implementing Predictive Maintenance in the Aviation Industry</h2>
+  <p>While predictive maintenance is gaining traction across the aviation industry, its adoption remains uneven due to a combination of technical, operational, and regulatory challenges.</p>
+  <p>Data quality and legacy systems are the most fundamental barriers. Most airline operators run fleets of mixed ages. Older aircraft lack the sensor technology of newer ones. This leaves gaps in the data needed to monitor the full fleet effectively. A further complication is that engine data, airframe data, and maintenance records are often stored in separate systems that do not share information, making it difficult to build the complete picture that truly effective PdM requires.</p>
+  <p>Upfront investment is another constraint. Implementing predictive maintenance requires spending on sensor retrofits, analytics platforms, and staff training. For smaller operators with fewer aircraft, these costs are harder to justify, and the return on investment may take several years to materialise.</p>
+  <p>Regulatory frameworks are catching up. Both the Federal Aviation Administration (FAA) and European Union Aviation Safety Agency (EASA) recognise and accept condition-based maintenance in principle, but the regulatory framework for approving condition-based maintenance decisions is not yet fully standardised.</p>
+  <p>Regulation requires operators to follow approved maintenance programmes, so scheduled preventive maintenance must go ahead, regardless of what a PdM system might say. Operators implementing PdM programmes typically do so alongside approved maintenance schedules.</p>
+  <p>Collaboration across the industry is necessary but often presents challenges. Effective predictive maintenance depends on data sharing between airlines, OEMs, and MRO providers. These relationships can be complicated by competing commercial interests and legal agreements that restrict what data can be shared and with whom.</p>
+  <p>Adoption of PdM remains uneven, with large carriers and major MROs being the furthest ahead, while regional operators and smaller MRO facilities still predominantly rely on preventive methods.</p>
+
+  <h2>The Role of Approved Maintenance Products in Predictive Maintenance</h2>
+  <p>Static buildup on avionics displays, instrument screens, and electronic system housings degrades sensor and electronic performance over time, introducing noise that can affect the accuracy of monitoring data. Static charge can also cause transmission disruption in communication and navigation systems, creating intermittent faults that are difficult to diagnose.</p>
+  <p>Maintaining clean, residue-free surfaces is therefore part of supporting reliable predictive maintenance. Routine antistatic cleaning protects the integrity of the systems that PdM depends on, particularly in high-sensitivity areas such as flight deck displays and electronic equipment.</p>
+  <p>Products such as the ALG/CR215 Visial Antistatic Wipe are designed for these environments, offering effective antistatic cleaning for flight deck avionics, head-up displays, night vision goggles, radar and touch screens. Laboratory tests show that just one application of Visial ALG/CR215 reduces static by up to 90%.</p>
+  <p>The choice of cleaning products also matters. Poorly specified or non-approved cleaning products can undermine the very systems PdM depends on. Residue left on avionics housings or instrument screens can degrade sensor performance, potentially compromising the reliability of the data these systems collect.</p>
+  <p>For example, the AGC/22 Aircraft Glass Cleaner is specified in Boeing and Airbus maintenance manuals precisely because it delivers a non-crazing, non-scratching, and antistatic clean that leaves surfaces in the condition they need to be in.</p>
+
+  <h2>The bottom line</h2>
+  <p>Predictive maintenance is reshaping how the aviation industry manages aircraft health, moving from reactive repair and scheduled replacement towards continuous, data-led condition monitoring that is more targeted, more cost-effective, and safer.</p>
+  <p>PdM is only as reliable as the systems it depends on. The sensors gathering data, the platforms analysing it, and the products used to keep the underlying components clean and compliant all contribute to the integrity of the programme. For MRO teams looking to support a predictive maintenance programme with approved-standard products, XXXXXX offers a cleaning range developed specifically for aviation applications.</p>
+  <p><span class="placeholder">CTA: Explore the XXXXXX product range</span></p>
+
+</article>
+
+<div class="essay-end">
+  <p class="essay-end-glyph">✦ ✦ ✦</p>
+</div>
+
+<nav class="essay-nav">
+  <a href="portfolio-ryabdzvwmxkewf.html">← All work</a>
+  <a href="/index.html#contact">Get in touch →</a>
+</nav>
+
+<footer>
+  <p>&copy; 2026 Penelope Saint-George</p>
+  <ul class="footer-links">
+    <li><a href="https://nelepope.substack.com" target="_blank" rel="noopener">Substack</a></li>
+    <li><a href="https://linkedin.com/in/penelope-richmond" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="/index.html#contact">Contact</a></li>
+    <li><a href="/privacy.html">Privacy</a></li>
+  </ul>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  const progress = document.getElementById('progress');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = max > 0 ? (window.scrollY / max * 100) + '%' : '0%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<script>
+  (() => {
+    const nav = document.getElementById('mainNav');
+    const toggle = nav.querySelector('.nav-toggle');
+    const setOpen = open => {
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+    nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    function paint() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      if (btn) btn.textContent = dark ? 'Light mode' : 'Dark mode';
+      if (meta) meta.setAttribute('content', dark ? '#201f22' : '#fff9f5');
+    }
+    paint();
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('psg-theme', next); } catch (e) {}
+      paint();
+    });
+  })();
+</script>
+</body>
+</html>
