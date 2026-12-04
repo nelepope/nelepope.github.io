@@ -222,12 +222,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
 .pf-title { transition: opacity 0.2s; }
 .pf-text { padding-top: 0.25rem; }
 .pf-title em { font-style: normal; }
-.pf-wide { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: start; }
-.pf-wide-img { overflow: hidden; background: var(--paper-deep); }
-.pf-wide-img img { width: 100%; height: auto; display: block; transition: transform 0.6s var(--ease-out); }
-.pf-wide:hover .pf-wide-img img { transform: scale(1.02); }
-@media (max-width: 600px) { .pf-wide { grid-template-columns: 1fr; gap: 1rem; } .pf-wide-img { order: -1; } }
-.essay-header { max-width: 960px; }
+@media (max-width: 600px) { .essay-header { max-width: 960px; }
 .essay-byline { border-top: 0; padding-top: 0; }
 @media (max-width: 560px) { .pf-section { padding: 0.5rem 1.25rem 2.5rem; } }
 </style>
@@ -288,14 +283,11 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
       <p class="pf-desc">A 1,650-word educational article for an aviation cleaning products brand, with the brief, keywords and audience notes.</p>
       <span class="pf-arrow">Read →</span>
     </a>
-    <a href="https://healthisaprivilege.com" class="pf-item pf-text pf-wide" target="_blank" rel="noopener">
-      <div class="pf-wide-text">
+    <a href="https://healthisaprivilege.com" class="pf-item pf-text" target="_blank" rel="noopener">
       <p class="pf-tag">Website</p>
       <h3 class="pf-title">Health Is A <em>Privilege</em></h3>
       <p class="pf-desc">Copy and website design for a theatre play.</p>
       <span class="pf-arrow">Visit the site →</span>
-      </div>
-      <div class="pf-wide-img"><img src="/Pics/health-is-a-privilege.png" alt="Landing page for the play Health Is A Privilege" loading="lazy"></div>
     </a>
   </div>
 </section>
