@@ -24,11 +24,9 @@ EXPIRED_PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Review expired - Penelope Saint-George</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: 'Jost'; font-style: normal; font-weight: 300 400; font-display: swap; src: url('/fonts/jost-latin.woff2') format('woff2'); }
   :root { --paper: #fff9f5; --ink: #1a1814; --mid: #5c574f; --accent: #c8553d; }
   @media (prefers-color-scheme: dark) { :root { --paper: #1f1e1d; --ink: #f3ede6; --mid: #b9b2a8; --accent: #e88a74; } }
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink);
