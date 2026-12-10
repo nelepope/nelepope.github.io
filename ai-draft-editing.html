@@ -496,9 +496,35 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
     "name": "Penelope Saint-George",
     "url": "https://penelopesaintgeorge.com/"
   },
-  "areaServed": "Worldwide",
+  "areaServed": [{"@type": "City", "name": "London"}, {"@type": "Country", "name": "United Kingdom"}],
   "url": "https://penelopesaintgeorge.com/ai-draft-editing.html",
   "inLanguage": "en-GB"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://penelopesaintgeorge.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Services",
+      "item": "https://penelopesaintgeorge.com/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI draft editing",
+      "item": "https://penelopesaintgeorge.com/ai-draft-editing.html"
+    }
+  ]
 }
 </script>
 </head>
@@ -510,7 +536,7 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   <ul class="nav-links" id="navLinks">
     <li><a class="nav-audit" href="review.html">Free website review</a></li>
     <li><a href="writing.html">Writing</a></li>
-    <li><a href="website-copywriting/" class="current">Services</a></li>
+    <li><a href="/services/" class="current">Services</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="/#contact">Contact</a></li>
     <li><a href="https://x.com/pensaintgeorge" target="_blank" rel="noopener">X</a></li>
