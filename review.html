@@ -1982,12 +1982,7 @@ body.editing { padding-bottom: 7rem; }
       }
 
       submit.disabled = true;
-      submit.classList.add('is-busy');
-      const submitLabel = submit.textContent;
-      submit.textContent = 'Reviewing your page…';
       results.hidden = true;
-      status.textContent = 'Hang on a moment – this can take up to a minute.';
-      status.hidden = false;
 
       try {
         const response = await fetch(AUDIT_SERVICE, {
@@ -2008,9 +2003,6 @@ body.editing { padding-bottom: 7rem; }
       } catch {
         error.textContent = 'Something went wrong. Please try again in a minute.';
       } finally {
-        status.hidden = true;
-        submit.textContent = submitLabel;
-        submit.classList.remove('is-busy');
         submit.disabled = false;
       }
     });
