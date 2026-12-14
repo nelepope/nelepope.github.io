@@ -235,19 +235,22 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
   nav .nav-links .theme-toggle { display: block; width: 100%; padding: 0.9rem 0; font-size: 0.78rem; letter-spacing: 0.16em; text-align: left; }
 }
 
-/* Article pictures sit to the side of the text, alternating right and left.
-   On phones they stay full width between paragraphs. */
+/* Article pictures. Wide ones run the full width of the text. Tall and square ones
+   (class side-right / side-left) sit in the margin beside the text on wide screens,
+   beside the text inside the column on tablets, and full width on phones. */
 @media (min-width: 761px) {
-  .essay-body > figure { width: 45%; margin-top: 0.4rem; margin-bottom: 1.5rem; }
-  .essay-body > figure:nth-of-type(odd) { float: right; margin-left: 2rem; }
-  .essay-body > figure:nth-of-type(even) { float: left; margin-right: 2rem; }
-  .essay-body h2 { clear: both; }
   .essay-body { display: flow-root; }
+  .essay-body > figure.side-right, .essay-body > figure.side-left { width: 45%; margin-top: 0.4rem; margin-bottom: 1.5rem; }
+  .essay-body > figure.side-right { float: right; margin-left: 2rem; }
+  .essay-body > figure.side-left { float: left; margin-right: 2rem; }
+  .essay-body h2, .essay-body .section-break { clear: both; }
 }
-@media (min-width: 1160px) {
-  .essay-body > figure { width: 360px; }
-  .essay-body > figure:nth-of-type(odd) { margin-right: -180px; }
-  .essay-body > figure:nth-of-type(even) { margin-left: -180px; }
+@media (min-width: 1240px) {
+  /* Zero-width margin box: the picture hangs in the margin and the text never wraps. */
+  .essay-body > figure.side-right, .essay-body > figure.side-left { width: 260px; margin-top: 0.4rem; margin-bottom: 1.5rem; }
+  .essay-body > figure.side-right { margin-left: 32px; margin-right: -292px; }
+  .essay-body > figure.side-left { margin-right: 32px; margin-left: -292px; }
+  .essay-body h2, .essay-body .section-break { clear: none; }
 }
 </style>
 
@@ -339,14 +342,14 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
 
   <p class="dropcap">Yves Klein (1928–62) believed that by looking into blue one could encounter divine unity and absolute nothingness. He patented his own paint, International Klein Blue (IKB), and set out to paint the world in it.</p>
 
+  <figure>
+    <img width="1224" height="683" src="Pics/blue-epoch-met-gala.webp" alt="Three outfits in International Klein Blue on the Met Gala red carpet" loading="lazy">
+    <figcaption>IKB on the Met Gala red carpet</figcaption>
+  </figure>
+
   <p>He did a pretty good job. There are now songs about it (Manic Street Preachers, Roger Eno…), films about it (Derek Jarman's final film), and it is on the cover of every book published by Fitzcarraldo. In 2026, IKB is having a fashion moment and appearing on runways and the Met Gala red carpet, worn by Hailey Bieber, Tessa Thompson, Alexi Ashe and others. The theme was "Fashion as Art". Ironically, Klein intended IKB to be neither.</p>
 
   <div class="section-break"><span>✦</span></div>
-
-  <figure>
-    <img width="1224" height="683" src="Pics/blue-epoch-nice-beach.webp" alt="The beach at Nice, 1946" loading="lazy">
-    <figcaption>Nice, 1946</figcaption>
-  </figure>
 
   <p>As teenagers, Klein and his friends lay on the beach and divided the world between them. Armand Fernandez, who would also become an artist, chose the earth. Claude Pascal, a future composer, chose words. Klein chose for himself the air, the ethereal stuff surrounding the earth.</p>
 
@@ -372,7 +375,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
     <cite>— Yves Klein</cite>
   </blockquote>
 
-  <figure>
+  <figure class="side-right">
     <img width="640" height="480" src="Pics/blue-epoch-ultramarine.webp" alt="Ultramarine pigment powder" loading="lazy">
     <figcaption>Ultramarine pigment powder</figcaption>
   </figure>
@@ -398,7 +401,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
 
   <h2>Judo, Zen and Rosicrucianism</h2>
 
-  <figure>
+  <figure class="side-left">
     <img width="1034" height="1582" src="Pics/blue-epoch-blenheim.webp" alt="Yves Klein exhibition at Blenheim Palace, 2018" loading="lazy">
     <figcaption>Yves Klein at Blenheim Palace, 2018</figcaption>
   </figure>
@@ -414,7 +417,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
     <cite>— Yves Klein</cite>
   </blockquote>
 
-  <figure>
+  <figure class="side-right">
     <img width="1224" height="1592" src="Pics/blue-epoch-leap-into-the-void.webp" alt="Le Saut dans le Vide (The Leap into the Void) by Yves Klein" loading="lazy">
     <figcaption><em>Le Saut dans le Vide</em> — The Leap into the Void</figcaption>
   </figure>
@@ -432,7 +435,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
 
   <p>Four years later, Yuri Gagarin, the first human to leave Earth and see the world from afar, reported: <em>"The earth is blue, how wonderful. It is amazing."</em></p>
 
-  <figure>
+  <figure class="side-left">
     <img width="330" height="330" src="Pics/blue-epoch-earthrise.webp" alt="Earthrise, photographed by Apollo 8 in 1968" loading="lazy">
     <figcaption>Earthrise — NASA, 1968</figcaption>
   </figure>

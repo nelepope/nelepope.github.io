@@ -43,6 +43,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://penelopesaintgeorge.com/#person",
   "name": "Penelope Saint-George",
   "url": "https://penelopesaintgeorge.com/",
   "image": "https://penelopesaintgeorge.com/Pics/PSH.png",
@@ -50,15 +51,16 @@
   "description": "Freelance copywriter and essayist based in London. Science, culture, and commercial content.",
   "email": "mailto:penelope@penelopesaintgeorge.com",
   "address": {
-    "@type": "PostalPlace",
+    "@type": "PostalAddress",
     "addressLocality": "London",
     "addressCountry": "GB"
   },
   "knowsAbout": ["Copywriting", "Essay writing", "Brand strategy", "SEO content", "Science writing", "Physics"],
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "Physics, First-class degree"
-  },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University College London" },
+    { "@type": "CollegeOrUniversity", "name": "The Open University" }
+  ],
+  "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "BSc Physics, First-class honours" },
   "sameAs": [
     "https://nelepope.substack.com",
     "https://x.com/pensaintgeorge",
