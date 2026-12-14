@@ -127,6 +127,23 @@ nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,0.04); 
 .section-break span { font-family: var(--serif); font-size: 1rem; opacity: 0.6; letter-spacing: 0.2em; }
 .essay-end { max-width: 660px; margin: 0 auto; padding: 0 2rem 4rem; text-align: center; }
 .essay-end-glyph { font-family: var(--serif); font-size: 1.5rem; color: var(--ink-light); letter-spacing: 0.5em; margin-bottom: 3rem; }
+/* What AI can and can't do */
+.ai-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: 0.92rem; line-height: 1.55; }
+.ai-table th { font-family: var(--sans); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); text-align: left; padding: 0 1rem 0.85rem 0; border-bottom: 1px solid var(--rule); }
+.ai-table td { vertical-align: top; padding: 0.9rem 1rem 0.9rem 0; border-bottom: 0.5px solid var(--rule); font-weight: 300; width: 50%; }
+.ai-table td:last-child, .ai-table th:last-child { padding-right: 0; padding-left: 1rem; border-left: 0.5px solid var(--rule); }
+
+/* Call to action after the essay */
+.essay-cta { max-width: 660px; margin: 0 auto 4rem; padding: 0 2rem; }
+.essay-cta > * { margin: 0; }
+.essay-cta { display: grid; gap: 0.9rem; }
+.essay-cta-kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); }
+.essay-cta-title { font-family: var(--serif-light); font-weight: 400; font-size: 1.6rem; line-height: 1.25; color: var(--coral); }
+.essay-cta p:not(.essay-cta-kicker) { font-weight: 300; line-height: 1.75; color: var(--ink-mid); }
+.essay-cta-link { justify-self: start; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 0.5px solid var(--ink); padding: 0.9rem 1.4rem; margin-top: 0.4rem; transition: opacity 0.2s; }
+.essay-cta-link:hover { opacity: 0.7; }
+@media (max-width: 560px) { .ai-table { font-size: 0.84rem; } .essay-cta { padding: 0 1.25rem; } .essay-cta-title { font-size: 1.35rem; } }
+
 .essay-nav { border-top: 0.5px solid var(--rule); border-bottom: 0.5px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; margin: 0 auto; max-width: 660px; padding: 0 2rem; }
 .essay-nav a { padding: 2rem 0; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--headline); text-decoration: none; transition: color 0.2s, gap 0.3s var(--ease-out); display: inline-flex; align-items: center; gap: 0.65rem; }
 .essay-nav a:first-child { justify-content: flex-start; }
@@ -407,11 +424,36 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
 
   <p>In any case, do you really want to seek pleasure in AI writing? It does not interest me at all. Even if it does write "well." I want to read writing with a soul behind it. When I read something that captures how I feel or once felt, I feel embraced. Some of the greatest moments of my life are when my readers say they felt the same. I read and write to feel like a part of the human race.</p>
 
+  <h2>What AI can and can&rsquo;t do</h2>
+
+  <table class="ai-table">
+    <thead>
+      <tr><th scope="col">What AI can do</th><th scope="col">What AI can&rsquo;t do</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Predict the most likely next word, quickly and fluently</td><td>Choose an unlikely yet meaningful word that connects disconnected experiences</td></tr>
+        <tr><td>Reproduce familiar phrases and metaphors</td><td>Invent a fresh one that moves readers</td></tr>
+        <tr><td>Write more random answers in response to prompting</td><td>Make randomness mean something (it just sounds a bit off)</td></tr>
+        <tr><td>Summarise everything written about grief, love or injustice</td><td>Accurately and authentically express what they feel like without mimicking or copying what has already been written</td></tr>
+        <tr><td>Have knowledge-about</td><td>Have knowledge by acquaintance (eg know the taste of a pear)</td></tr>
+        <tr><td>Help you outline, research and get feedback</td><td>Write the original piece for you</td></tr>
+        <tr><td>Tell you your writing is wonderful</td><td>Be surprised by it</td></tr>
+    </tbody>
+  </table>
+
 </article>
 
 <div class="essay-end">
   <p class="essay-end-glyph">✦ ✦ ✦</p>
 </div>
+
+<!-- PLACEHOLDER COPY: Pen to check the call to action. -->
+<aside class="essay-cta">
+  <p class="essay-cta-kicker">AI draft editing</p>
+  <h2 class="essay-cta-title">Have an AI draft that doesn&rsquo;t sound like you?</h2>
+  <p>Send it to a human editor. I cut the AI-isms, fix the facts and put your voice back, so it reads like something you wrote. &pound;150 for 1,500 words.</p>
+  <a class="essay-cta-link" href="/ai-draft-editing.html">See AI draft editing &rarr;</a>
+</aside>
 
 <nav class="essay-nav">
   <a href="/#writing">← All writing</a>
