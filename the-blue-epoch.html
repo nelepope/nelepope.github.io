@@ -97,7 +97,7 @@ nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,0.04); 
 .essay-body figure { margin: 2.75rem 0; }
 .essay-body figure img { width: 100%; display: block; background: var(--paper-deep); }
 .essay-body figure figcaption { margin-top: 0.85rem; font-family: var(--serif); font-style: italic; font-size: 0.88rem; color: var(--ink-light); line-height: 1.5; text-align: center; }
-.essay-lead-image { max-width: 1100px; margin: 1rem auto 3.5rem; padding: 0 2rem; }
+.essay-lead-image { max-width: 660px; margin: 1rem auto 3.5rem; padding: 0 2rem; }
 .essay-lead-image img { width: 100%; display: block; background: var(--paper-deep); aspect-ratio: 16 / 11; object-fit: cover; }
 .essay-lead-image figcaption { margin-top: 0.85rem; font-family: var(--serif); font-style: italic; font-size: 0.88rem; color: var(--ink-light); text-align: center; }
 .section-break { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 3rem 0; color: var(--ink-light); }
@@ -234,15 +234,30 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
   #mainNav .nav-links .theme-toggle,
   nav .nav-links .theme-toggle { display: block; width: 100%; padding: 0.9rem 0; font-size: 0.78rem; letter-spacing: 0.16em; text-align: left; }
 }
+
+/* Article pictures sit to the side of the text, alternating right and left.
+   On phones they stay full width between paragraphs. */
+@media (min-width: 761px) {
+  .essay-body > figure { width: 45%; margin-top: 0.4rem; margin-bottom: 1.5rem; }
+  .essay-body > figure:nth-of-type(odd) { float: right; margin-left: 2rem; }
+  .essay-body > figure:nth-of-type(even) { float: left; margin-right: 2rem; }
+  .essay-body h2 { clear: both; }
+  .essay-body { display: flow-root; }
+}
+@media (min-width: 1160px) {
+  .essay-body > figure { width: 360px; }
+  .essay-body > figure:nth-of-type(odd) { margin-right: -180px; }
+  .essay-body > figure:nth-of-type(even) { margin-left: -180px; }
+}
 </style>
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "The Blue Epoch",
+  "headline": "The Blue Epoch: International Klein Blue & Infinity",
   "alternativeHeadline": "The story of International Klein Blue, the most popular colour at the Met Gala.",
-  "description": "Yves Klein, International Klein Blue, and the five-hundred-year obsession with ultramarine.",
+  "description": "Yves Klein and the story of IKB, from the sky above Nice, to Zen Buddhism and Rosicrucianism and a Russian Cosmonaut",
   "image": "https://penelopesaintgeorge.com/Pics/portrait.jpg",
   "datePublished": "2026-05-13",
   "dateModified": "2026-05-13",
@@ -274,7 +289,7 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "The Blue Epoch",
+      "name": "The Blue Epoch: International Klein Blue & Infinity",
       "item": "https://penelopesaintgeorge.com/the-blue-epoch.html"
     }
   ]
@@ -307,8 +322,8 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
     <span>8 min read</span>
     <span>13 May 2026</span>
   </p>
-  <h1 class="essay-title">The <em>Blue</em> Epoch</h1>
-  <p class="essay-dek">The story of International Klein Blue, the most popular colour at the Met Gala — and the five-hundred-year obsession with ultramarine.</p>
+  <h1 class="essay-title">The <em>Blue</em> Epoch: International Klein Blue &amp; Infinity</h1>
+  <p class="essay-dek">Yves Klein and the story of IKB, from the sky above Nice, to Zen Buddhism and Rosicrucianism and a Russian Cosmonaut</p>
   <div class="essay-byline">
     <span>By <strong>Penelope Saint-George</strong></span>
     <span>Essay</span>
