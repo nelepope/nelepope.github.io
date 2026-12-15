@@ -172,6 +172,9 @@ body > nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,
 .skel-steps li + li { margin-top: 0.9em; }
 .skel-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 1.15em; color: var(--coral, #d44237); }
 .skel-cta-row { margin-top: 1.75rem; }
+.skel-faq .faq-q { font-family: var(--sans); font-weight: 400; font-size: 1.02rem; line-height: 1.5; color: var(--headline-deep); margin: 2rem 0 0.4rem; }
+.skel-faq .faq-q:first-child { margin-top: 0; }
+:root[data-theme="dark"] .skel-faq .faq-q { color: var(--ink); }
 .skel-questions { list-style: none; margin: 0 0 1.75em; padding: 0; }
 .skel-questions li { position: relative; padding-left: 1.4em; }
 .skel-questions li + li { margin-top: 0.6em; }
@@ -500,6 +503,78 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   "inLanguage": "en-GB"
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is an SEO copywriter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Someone who writes for both your customers and Google, who decides whether or not to show you to the customer in the first place. I find out what people type into the search bar, and where those words need to go on your page (without making your website sound weird)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between a content writer and an SEO copywriter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A content writer writes things for your customers. An SEO copywriter writes content for your customers and figures out how to get that content in front of your customers in the first place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why hire a freelancer rather than an SEO copywriting agency?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With an agency, you'll probably have to explain your business to an account manager, who passes your information on to a writer you will never meet. Something inevitably gets lost in between. With me, I'll be the person you talk to, the one who gets to know your business and customers, AND the one who writes your copy. You're also not paying for someone to sit in an expensive office in Shoreditch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you write SEO blog posts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does SEO take to work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Longer than anyone selling it may admit. Some changes, like rewriting your page titles, can make a difference in a few weeks. Most changes take a few months to reveal any difference in your traffic. If someone promises you the first page of Google by the end of the week, they are probably lying. However, unlike paid ads, you will continue to reap the rewards after the work is done."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you work with my existing website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, most probably. I can improve the copy and SEO on most websites, including Wix, Squarespace and WordPress. Some platforms limit what you can change behind the scenes. If you have a developer, I can communicate with them directly or tell you exactly what you need to ask for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to understand SEO to work with you?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! I'll explain anything you're curious about, but you're most welcome to leave it all to me and never think about things like meta descriptions again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you only work with businesses in London?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. I'm based in London, but I work with small businesses across the UK. Everything can be done by email and video call."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -599,6 +674,29 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
       <li><strong>Scaffolding.</strong> Meta title (under 60 characters), meta description (under 155), URL slug, internal links, image alt text and FAQ schema where relevant.</li>
       <li><strong>Edit in four passes.</strong> Structure first, then facts, then voice, then a final SEO check. Polishing comes after cutting.</li>
     </ol>
+  </div>
+</section>
+
+<section class="skel-section" id="faq">
+  <p class="skel-label">FAQs</p>
+  <h2 class="skel-heading">Questions</h2>
+  <div class="skel-body skel-faq">
+    <h3 class="faq-q">What is an SEO copywriter?</h3>
+    <p>Someone who writes for both your customers and Google, who decides whether or not to show you to the customer in the first place. I find out what people type into the search bar, and where those words need to go on your page (without making your website sound weird).</p>
+    <h3 class="faq-q">What&rsquo;s the difference between a content writer and an SEO copywriter?</h3>
+    <p>A content writer writes things for your customers. An SEO copywriter writes content for your customers and figures out how to get that content in front of your customers in the first place.</p>
+    <h3 class="faq-q">Why hire a freelancer rather than an SEO copywriting agency?</h3>
+    <p>With an agency, you&rsquo;ll probably have to explain your business to an account manager, who passes your information on to a writer you will never meet. Something inevitably gets lost in between. With me, I&rsquo;ll be the person you talk to, the one who gets to know your business and customers, AND the one who writes your copy. You&rsquo;re also not paying for someone to sit in an expensive office in Shoreditch.</p>
+    <h3 class="faq-q">Do you write SEO blog posts?</h3>
+    <p>Yes.</p>
+    <h3 class="faq-q">How long does SEO take to work?</h3>
+    <p>Longer than anyone selling it may admit. Some changes, like rewriting your page titles, can make a difference in a few weeks. Most changes take a few months to reveal any difference in your traffic. If someone promises you the first page of Google by the end of the week, they are probably lying. However, unlike paid ads, you will continue to reap the rewards after the work is done.</p>
+    <h3 class="faq-q">Can you work with my existing website?</h3>
+    <p>Yes, most probably. I can improve the copy and SEO on most websites, including Wix, Squarespace and WordPress. Some platforms limit what you can change behind the scenes. If you have a developer, I can communicate with them directly or tell you exactly what you need to ask for.</p>
+    <h3 class="faq-q">Do I need to understand SEO to work with you?</h3>
+    <p>No! I&rsquo;ll explain anything you&rsquo;re curious about, but you&rsquo;re most welcome to leave it all to me and never think about things like meta descriptions again.</p>
+    <h3 class="faq-q">Do you only work with businesses in London?</h3>
+    <p>No. I&rsquo;m based in London, but I work with small businesses across the UK. Everything can be done by email and video call.</p>
   </div>
 </section>
 
