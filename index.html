@@ -386,6 +386,20 @@
   @keyframes starIn { to { opacity: 1; } }
 
 
+  /* Plain-words subheading under the creative H1, for readers and search */
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 2vw, 1.75rem);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: lowercase;
+    color: var(--sage);
+    /* cancels the H1's bottom margin (1.1 x its font size) so the line sits right under it */
+    margin: calc(-0.1em - 1.1 * clamp(1.1rem, 5.75vw, 5rem)) 0 2.6em;
+    animation: fadeUp 0.8s 1s var(--ease-out) both;
+  }
+
   .hero-actions {
     display: flex;
     align-items: center;
@@ -1669,7 +1683,8 @@
       text-align: justify;
       text-align-last: right;
     }
-    .hero-actions { width: 100%; margin-top: 31.4vw; }
+    .hero-sub { font-size: 5.2vw; margin: -0.5vw 0 0; }
+    .hero-actions { width: 100%; margin-top: 24.5vw; }
     .hero-cta {
       display: block;
       width: 100%;
@@ -1747,7 +1762,7 @@
      above the fold */
   @media (max-width: 760px) and (max-height: 700px) {
     .hero { padding-top: 9vw; }
-    .hero-actions { margin-top: 18vw; }
+    .hero-actions { margin-top: 6vw; }
   }
 
   /* the hand-drawn wave under a word; phone only, where there is no hover */
@@ -1881,6 +1896,7 @@
       <span class="hero-role-split">Professional persuader</span>
       <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M23 12 H1"/><path d="M21.53 17.5 L2.47 6.5"/><path d="M17.5 21.53 L6.5 2.47"/><path d="M12 23 V1"/><path d="M6.5 21.53 L17.5 2.47"/><path d="M2.47 17.5 L21.53 6.5"/></svg>
     </h1>
+    <p class="hero-sub">Freelance copywriter in London</p>
     <div class="hero-actions">
       <a href="/free-website-review/" class="hero-cta"><span class="hero-cta-carets hero-cta-carets--in" aria-hidden="true"><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span><span class="hero-cta-label cta-label" data-text="Get a free website review">Get a free website review</span><span class="hero-cta-carets hero-cta-carets--out" aria-hidden="true"><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg><svg viewBox="0 0 8 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 2.4 L6.4 8 L2.4 13.6"/></svg></span></a>
     </div>
