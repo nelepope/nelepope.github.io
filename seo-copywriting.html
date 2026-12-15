@@ -164,6 +164,14 @@ body > nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,
 }
 
 .skel-body p + p { margin-top: 1.25em; }
+.skel-sub { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--ink-mid); margin: -0.6rem 0 1.4rem; }
+.skel-questions strong, .skel-steps strong { font-weight: 400; color: var(--headline-deep); }
+:root[data-theme="dark"] .skel-questions strong, :root[data-theme="dark"] .skel-steps strong { color: var(--ink); }
+.skel-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.skel-steps li { counter-increment: step; position: relative; padding-left: 2.4em; }
+.skel-steps li + li { margin-top: 0.9em; }
+.skel-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; font-family: var(--serif); font-size: 1.15em; color: var(--coral, #d44237); }
+.skel-cta-row { margin-top: 1.75rem; }
 .skel-questions { list-style: none; margin: 0 0 1.75em; padding: 0; }
 .skel-questions li { position: relative; padding-left: 1.4em; }
 .skel-questions li + li { margin-top: 0.6em; }
@@ -529,18 +537,77 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
       <li>When local people search for your services, do they find someone else&rsquo;s business?</li>
       <li>Do you know your website content needs work, but it feels overwhelming?</li>
     </ul>
-    <p>I can help! I&rsquo;m a freelance SEO copywriter writing website content for small businesses in the UK. I&rsquo;ll make sure your website is clear, in your own voice and that your customers find you.</p>
+    <p>I can help! I&rsquo;m a freelance SEO copywriter and content writer for small businesses in the UK. I&rsquo;ll make sure your website is clear, in your own voice and that your customers find you.</p>
   </div>
 </section>
 
 <section class="skel-section">
-  <!-- PLACEHOLDER: the "What is SEO?" explainer moved to /what-is-seo.html. This section waits for the page rewrite. -->
   <p class="skel-label">What it is</p>
   <h2 class="skel-heading">What is SEO?</h2>
   <div class="skel-body">
     <p>Understanding how search engines find and rank pages, and writing pages accordingly, is called <strong>Search Engine Optimization (SEO)</strong>. New to it? <a href="/what-is-seo.html">Read What is SEO?</a></p>
     <p>Of course, the point is not to satisfy a search engine. It's to reach the person searching, and to hold them once you have. I write copy that does both at once.</p>
   </div>
+</section>
+
+<section class="skel-section">
+  <p class="skel-label">What I do</p>
+  <h2 class="skel-heading">On-page SEO</h2>
+  <p class="skel-sub">The bits your visitors see.</p>
+  <div class="skel-body">
+    <ul class="skel-questions">
+      <li><strong>Keyword research:</strong> I&rsquo;ll find the phrases your customers are actually typing into Google</li>
+      <li><strong>Page titles and meta descriptions:</strong> I&rsquo;ll write the headline and summary people see in search results, so they choose you over the next result</li>
+      <li><strong>Heading structure:</strong> I&rsquo;ll organise each page with clear headings, so Google and your readers can see what it&rsquo;s about at a glance</li>
+      <li><strong>SEO copywriting:</strong> I&rsquo;ll write website copy and blog posts that use your keywords in the right places, without sounding forced</li>
+      <li><strong>Local SEO:</strong> I&rsquo;ll work your town or area into your pages, so you show up when people nearby search for what you do</li>
+      <li><strong>Internal links:</strong> I&rsquo;ll link your pages together, so visitors and Google can find their way around your site</li>
+      <li><strong>Image alt text:</strong> I&rsquo;ll write short descriptions of your images, which help with accessibility and image search</li>
+      <li><strong>FAQs:</strong> I&rsquo;ll answer the questions your customers really ask, which can earn you a spot in Google&rsquo;s “People also ask” box</li>
+    </ul>
+  </div>
+</section>
+
+<section class="skel-section">
+  <p class="skel-label">What I do</p>
+  <h2 class="skel-heading">Technical SEO</h2>
+  <p class="skel-sub">The behind-the-scenes stuff that helps Google find and understand your site.</p>
+  <div class="skel-body">
+    <ul class="skel-questions">
+      <li><strong>Google Search Console:</strong> I&rsquo;ll connect your site to Google&rsquo;s free tool, so you can see which searches bring people to you</li>
+      <li><strong>XML sitemap:</strong> I&rsquo;ll make sure Google has a map of your website, so it can find and index every page you want people to see</li>
+      <li><strong>Schema markup:</strong> I&rsquo;ll add behind-the-scenes code that tells Google key facts about your business, such as your address, opening hours and services</li>
+      <li><strong>Mobile check:</strong> I&rsquo;ll make sure your site works properly on phones, where a lot of local searching happens</li>
+      <li><strong>Page speed:</strong> I&rsquo;ll find what&rsquo;s slowing your site down and either fix it or tell you exactly what needs changing</li>
+      <li><strong>Broken links and redirects:</strong> I&rsquo;ll find dud links and make sure old pages send visitors to the right new ones</li>
+      <li><strong>URL structure:</strong> I&rsquo;ll keep your web addresses short and relevant</li>
+    </ul>
+  </div>
+</section>
+
+<section class="skel-section">
+  <p class="skel-label">How I work</p>
+  <h2 class="skel-heading">Step by step</h2>
+  <div class="skel-body">
+    <ol class="skel-steps">
+      <li><strong>Brief and audience.</strong> Confirm who the page is for, what they need to do next, and any brand voice or terminology rules.</li>
+      <li><strong>Keyword and intent research.</strong> Choose one primary keyword and a few secondary ones, then check search intent: are people looking to learn, compare or buy?</li>
+      <li><strong>SERP check.</strong> Read the top-ranking pages to see what they cover, what they miss, and what format Google is rewarding.</li>
+      <li><strong>Outline.</strong> Map the H1 and H2s to the keywords and to real questions (People Also Ask, customer FAQs), so the structure does the SEO work before a word of body copy exists.</li>
+      <li><strong>Draft for the reader.</strong> Short paragraphs, scannable subheads, specific detail over generic claims, and a clear call to action.</li>
+      <li><strong>Optimise.</strong> Primary keyword in the meta title, H1, first 100 words and at least one subhead. Secondary terms and synonyms placed where they fit, never forced.</li>
+      <li><strong>Scaffolding.</strong> Meta title (under 60 characters), meta description (under 155), URL slug, internal links, image alt text and FAQ schema where relevant.</li>
+      <li><strong>Edit in four passes.</strong> Structure first, then facts, then voice, then a final SEO check. Polishing comes after cutting.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="skel-section">
+  <div class="skel-body">
+    <p>Book an hourly consultation and I&rsquo;ll look at your website with you, tell you what&rsquo;s holding it back, and suggest where to start. If you&rsquo;d like me to do the work, we can talk about a full package from there.</p>
+  </div>
+  <!-- Goes to the booking box below. Its Calendly link is the 20-minute call: swap in an hourly consultation event when there is one. -->
+  <p class="skel-cta-row"><a class="form-submit" href="#enquire" style="text-decoration:none">Book a consultation</a></p>
 </section>
 
 <section class="booking" id="enquire">
