@@ -94,6 +94,15 @@ nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,0.04); 
 .essay-body a:hover { text-decoration-color: var(--ink); }
 .essay-body em { font-style: italic; }
 .essay-body strong { font-weight: 400; color: var(--ink); }
+/* Chronology timeline: dots cut out of the page colour; in the right margin on wide screens */
+.essay-body .gdpd-tl { --pop: var(--paper) !important; --popink: var(--ink) !important; margin-top: 3.5rem; padding-top: 2rem; border-top: 0.5px solid var(--rule); max-width: none !important; }
+/* dot colours by strand: Einstein (green), quantum theory (blue), the tests (red) */
+.essay-body .gdpd-tl li.q { --c: var(--q); }
+.essay-body .gdpd-tl li.t { --c: var(--t); }
+@media (min-width: 1240px) {
+  .essay-body { position: relative; }
+  .essay-body .gdpd-tl { position: absolute; top: 1.4rem; right: -280px; width: 270px; margin: 0; padding: 0; border: 0; }
+}
 .section-break { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 3rem 0; color: var(--ink-light); }
 .section-break::before, .section-break::after { content: ''; width: 40px; height: 0.5px; background: var(--rule); }
 .section-break span { font-family: var(--serif); font-size: 1rem; opacity: 0.6; letter-spacing: 0.2em; }
@@ -358,6 +367,79 @@ footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; }
     Nor is it our business to prescribe to God how He should run the world.
     <cite>— Niels Bohr</cite>
   </blockquote>
+
+  <!-- Chronology timeline. In the right margin from 1240px wide (page CSS below), after the essay text on narrower screens. -->
+  <aside class="gdpd-tl" aria-labelledby="gdpd-tl-h">
+  <style>
+  .gdpd-tl{--g:#2e6b4a;--q:#2b4c7e;--t:#c8402a;--pop:#fff9f5;--popink:#1d211e;--rule:rgba(0,0,0,.14);--mute:rgba(0,0,0,.58);width:100%;max-width:270px;font-size:14px;line-height:1.4;color:inherit}
+  @media (prefers-color-scheme:dark){.gdpd-tl{--g:#7cc59b;--q:#8fb0e6;--t:#ff8a72;--pop:#18201a;--popink:#efe9e2;--rule:rgba(255,255,255,.18);--mute:rgba(255,255,255,.62)}}
+  [data-theme=light] .gdpd-tl{--g:#2e6b4a;--q:#2b4c7e;--t:#c8402a;--pop:#fff9f5;--popink:#1d211e;--rule:rgba(0,0,0,.14);--mute:rgba(0,0,0,.58)}
+  [data-theme=dark] .gdpd-tl{--g:#7cc59b;--q:#8fb0e6;--t:#ff8a72;--pop:#18201a;--popink:#efe9e2;--rule:rgba(255,255,255,.18);--mute:rgba(255,255,255,.62)}
+  .gdpd-tl *{box-sizing:border-box}
+  .gdpd-tl h2{font:inherit;font-size:18px;font-weight:600;margin:0 0 14px}
+  .gdpd-tl ol{list-style:none;margin:0;padding:0;position:relative}
+  .gdpd-tl ol::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--rule)}
+  .gdpd-tl ol>li{position:relative;padding:0 0 2px 22px}
+  .gdpd-tl ol>li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--pop)}
+  .gdpd-tl ol>li{--c:var(--g)}
+  .gdpd-tl button{all:unset;display:block;width:100%;padding:5px 6px;border-radius:6px;cursor:pointer}
+  .gdpd-tl button:hover,.gdpd-tl li.open>button{background:var(--rule)}
+  .gdpd-tl button:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+  .gdpd-tl .y{display:block;font-weight:600;font-size:13px;color:var(--c)}
+  .gdpd-tl .h{display:block}
+  .gdpd-tl .k .h{font-weight:600}
+  .gdpd-tl .d{display:none;margin:4px 0 10px;padding:10px 12px;border-radius:8px;background:var(--pop);color:var(--popink);border:1px solid var(--rule);border-left:3px solid var(--c)}
+  .gdpd-tl .d b{display:block;font-size:12.5px;color:var(--c);margin-bottom:3px}
+  .gdpd-tl .d p{margin:0}
+  .gdpd-tl .d a{color:inherit}
+  .gdpd-tl li.open>.d{display:block}
+  @media (hover:hover) and (min-width:1240px){
+   .gdpd-tl .d{position:absolute;z-index:50;right:calc(100% + 12px);top:-4px;width:300px;margin:0;box-shadow:0 10px 30px rgba(0,0,0,.14)}
+   .gdpd-tl li:hover>.d,.gdpd-tl li:focus-within>.d{display:block}
+  }
+  @media (prefers-reduced-motion:reduce){.gdpd-tl *{transition:none!important}}
+  </style>
+
+  <h2 id="gdpd-tl-h">Chronology</h2>
+
+  <ol>
+  <li class="g"><button aria-expanded="false"><span class="y">1879</span><span class="h">Einstein born in Ulm</span></button><div class="d"><b>14 March</b><p>Born into a Jewish family in the Kingdom of Württemberg; he grows up in Munich.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">c. 1891</span><span class="h">A devout childhood ends</span></button><div class="d"><b>Aged twelve</b><p>After an intensely religious phase, reading popular science convinces him that many of the Bible's stories cannot be true. He keeps the awe and drops the scripture.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1900</span><span class="h">Planck's quanta</span></button><div class="d"><b>14 December</b><p>Max Planck proposes that energy is emitted in discrete packets (quanta) to explain the glow of hot objects. He regards it as a mathematical trick.</p></div></li>
+  <li class="q k"><button aria-expanded="false"><span class="y">1905</span><span class="h">Annus mirabilis</span></button><div class="d"><b>The miracle year</b><p>A patent clerk in Bern publishes four papers: light as discrete quanta (the photoelectric effect), Brownian motion, special relativity and E = mc². The first takes Planck's trick literally.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1922</span><span class="h">Nobel Prize for light quanta</span></button><div class="d"><b>9 November</b><p>Einstein receives the delayed 1921 Nobel Prize in Physics, for the photoelectric effect rather than relativity. The man who launched quantum theory is about to become its sharpest critic.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1924</span><span class="h">de Broglie's matter waves</span></button><div class="d"><b>Doctoral thesis, Paris</b><p>Louis de Broglie proposes that particles such as electrons also behave as waves. If light can be a particle, matter can be a wave.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1926</span><span class="h">The Schrödinger equation</span></button><div class="d"><b>January</b><p>Erwin Schrödinger writes the equation for how a wavefunction (ψ) evolves. Unlike Newton's mechanics, it does not hand you a trajectory.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1926</span><span class="h">Born reads the wave as odds</span></button><div class="d"><b>June</b><p>Max Born argues that the wavefunction gives only the probability of finding a particle in a given place. Chance enters physics at its foundations.</p></div></li>
+  <li class="g k"><button aria-expanded="false"><span class="y">1926</span><span class="h">“He does not play dice”</span></button><div class="d"><b>4 December, letter to Born</b><p>Einstein writes that the theory says a lot but brings us no closer to the secret of “the Old One”, and that he is convinced God <i>is not playing at dice</i>.</p></div></li>
+  <li class="q"><button aria-expanded="false"><span class="y">1927</span><span class="h">The uncertainty principle</span></button><div class="d"><b>March</b><p>Werner Heisenberg shows that position and momentum cannot both be known exactly. With Bohr he builds the Copenhagen Interpretation: no fact of the matter until a measurement is made.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">1927</span><span class="h">Solvay, and Bohr's reply</span></button><div class="d"><b>October, Brussels</b><p>At the Fifth Solvay Conference the Bohr–Einstein debates begin. Heisenberg later recalled Bohr answering Einstein that it is not for us to prescribe how God should run the world.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">1929</span><span class="h">“I believe in Spinoza's God”</span></button><div class="d"><b>April</b><p>Cabled by Rabbi Herbert Goldstein to say whether he believes in God, Einstein answers that he believes in Spinoza's God, revealed in the lawful harmony of the world, not one who concerns himself with human fates.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">1929</span><span class="h">Everything is determined</span></button><div class="d"><b>October</b><p>In an interview with George Sylvester Viereck for The Saturday Evening Post, Einstein says that everything, the beginning as well as the end, is determined by forces beyond our control.</p></div></li>
+  <li class="t"><button aria-expanded="false"><span class="y">1935</span><span class="h">The EPR paper</span></button><div class="d"><b>May</b><p>Einstein, Podolsky and Rosen argue that quantum mechanics must be incomplete: there must be hidden facts (hidden variables) behind the probabilities. The argument sets the terms for everything that follows.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">c. 1950</span><span class="h">Does the moon exist unobserved?</span></button><div class="d"><b>Princeton years</b><p>On a walk in Princeton, Abraham Pais recalled, Einstein stopped and asked whether he really believed the moon exists only when he looks at it.</p></div></li>
+  <li class="g"><button aria-expanded="false"><span class="y">1955</span><span class="h">Einstein dies</span></button><div class="d"><b>18 April, Princeton</b><p>He never accepts that quantum chance is the last word.</p></div></li>
+  <li class="t k"><button aria-expanded="false"><span class="y">1964</span><span class="h">Bell's theorem</span></button><div class="d"><b>John Bell</b><p>Bell shows that any local hidden-variable theory must disagree with quantum mechanics in measurable ways. A question of metaphysics becomes a question for the laboratory.</p></div></li>
+  <li class="t"><button aria-expanded="false"><span class="y">1972</span><span class="h">The first Bell test</span></button><div class="d"><b>Berkeley</b><p>Stuart Freedman and John Clauser measure entangled photons. The results side with quantum mechanics.</p></div></li>
+  <li class="t"><button aria-expanded="false"><span class="y">1982</span><span class="h">Aspect's experiments</span></button><div class="d"><b>Orsay</b><p>Alain Aspect's team switch the measurement settings while the photons are in flight, closing a key loophole. Quantum mechanics wins again.</p></div></li>
+  <li class="t"><button aria-expanded="false"><span class="y">2015</span><span class="h">Loophole-free tests</span></button><div class="d"><b>Delft, Vienna and Boulder</b><p>Three experiments close the remaining major loopholes at once. Local hidden variables are, to all practical purposes, ruled out.</p></div></li>
+  <li class="t k"><button aria-expanded="false"><span class="y">2022</span><span class="h">Nobel Prize for entanglement</span></button><div class="d"><b>4 October</b><p>Alain Aspect, John Clauser and Anton Zeilinger share the Nobel Prize in Physics for their experiments with entangled photons.</p></div></li>
+  </ol>
+
+  <script>
+  (function(){
+    var root=document.currentScript.closest('.gdpd-tl');
+    var hover=window.matchMedia('(hover:hover) and (min-width:1240px)');
+    root.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b||!root.contains(b)) return;
+      if(hover.matches) return;
+      var li=b.parentNode, open=!li.classList.contains('open');
+      root.querySelectorAll('li.open').forEach(function(x){x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false');});
+      if(open){li.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+  })();
+  </script>
+  </aside>
 
 </article>
 
