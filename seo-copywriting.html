@@ -164,6 +164,10 @@ body > nav.scrolled { box-shadow: 0 1px 0 var(--rule), 0 8px 24px rgba(26,24,20,
 }
 
 .skel-body p + p { margin-top: 1.25em; }
+.skel-questions { list-style: none; margin: 0 0 1.75em; padding: 0; }
+.skel-questions li { position: relative; padding-left: 1.4em; }
+.skel-questions li + li { margin-top: 0.6em; }
+.skel-questions li::before { content: ''; position: absolute; left: 0.2em; top: 0.8em; width: 0.4em; height: 0.4em; border-radius: 50%; background: var(--coral, #d44237); }
 
 .skel-stat {
   text-align: center;
@@ -518,29 +522,23 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 </div>
 
 <section class="skel-section">
+  <div class="skel-body">
+    <ul class="skel-questions">
+      <li>Do you know you need to do the SEO thing, but you&rsquo;re not sure where to start?</li>
+      <li>Does your website fail to bring in enquiries?</li>
+      <li>When local people search for your services, do they find someone else&rsquo;s business?</li>
+      <li>Do you know your website content needs work, but it feels overwhelming?</li>
+    </ul>
+    <p>I can help! I&rsquo;m a freelance SEO copywriter writing website content for small businesses in the UK. I&rsquo;ll make sure your website is clear, in your own voice and that your customers find you.</p>
+  </div>
+</section>
+
+<section class="skel-section">
+  <!-- PLACEHOLDER: the "What is SEO?" explainer moved to /what-is-seo.html. This section waits for the page rewrite. -->
   <p class="skel-label">What it is</p>
   <h2 class="skel-heading">What is SEO?</h2>
   <div class="skel-body">
-    <p>Copy that speaks directly to readers' desires and dreams will never do so if readers never read it. In 2026, most copy is online. Content may be compelling and arresting, but it will not be read if search engines can't properly read and index it first.</p>
-  </div>
-
-  <div class="skel-stat">
-    <p class="skel-stat-number">60%</p>
-    <div class="skel-stat-bar"><div class="skel-stat-bar-fill"></div></div>
-    <p class="skel-stat-caption">of all web traffic begins with someone Googling something.</p>
-  </div>
-
-  <div class="skel-body">
-    <p>Like a librarian looking for books on the queried topic, Google looks up relevant websites via an index. Like a librarian, it then makes judgements based on what it deems most suitable and trustworthy.</p>
-    <p>Some books in the library could change a reader's life. But they will never do so because the librarian won't find them. She doesn't know they exist. One of these books has treasure on the inside, but it's missing a cover. Another has a misleading title and blurb. The books never get properly indexed, and so they are never found.</p>
-    <p>Or, perhaps, the librarian finds a book of utmost relevance, but she can't gauge a book without reviews, so she passes it over in favour of an appraised volume.</p>
-    <p>Websites are the same.</p>
-  </div>
-
-  <p class="skel-quote">A search engine won't list a website if it can't find it,<br>and it won't rank it if it can't trust it.</p>
-
-  <div class="skel-body">
-    <p>Understanding how search engines find and rank pages, and writing pages accordingly, is called <strong>Search Engine Optimization (SEO)</strong>. A page built for search is much more likely to pop up in a Google search than one that isn't.</p>
+    <p>Understanding how search engines find and rank pages, and writing pages accordingly, is called <strong>Search Engine Optimization (SEO)</strong>. New to it? <a href="/what-is-seo.html">Read What is SEO?</a></p>
     <p>Of course, the point is not to satisfy a search engine. It's to reach the person searching, and to hold them once you have. I write copy that does both at once.</p>
   </div>
 </section>
