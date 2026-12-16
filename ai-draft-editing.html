@@ -479,6 +479,20 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 .service-list a:hover,
 .about-body a:hover,
 .skel-intro a:hover { opacity: 0.7; }
+/* AI-ISMS BOX */
+.aiisms { background: var(--paper-warm); border: 0.5px solid var(--rule); border-left: 2px solid var(--coral); padding: 1.4rem 1.4rem 1.2rem; font-size: 0.86rem; line-height: 1.55; color: var(--ink); margin: 0 0 2rem; }
+.aiisms-title { font-family: var(--serif); font-size: 1.2rem; color: var(--headline-deep); margin-bottom: 0.4rem; }
+.aiisms-h { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin: 1.1rem 0 0.45rem; }
+.aiisms ul { list-style: none; margin: 0; padding: 0; }
+.aiisms li { position: relative; padding-left: 0.95em; }
+.aiisms li + li { margin-top: 0.4em; }
+.aiisms li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.3em; height: 0.3em; border-radius: 50%; background: var(--coral); }
+.aiisms strong { font-weight: 500; }
+:root[data-theme="dark"] .aiisms-title { color: var(--ink); }
+@media (min-width: 1240px) {
+  .aiisms-wrap { position: relative; }
+  .aiisms { position: absolute; top: 0; left: calc(100% + 2.5rem); width: 270px; margin: 0; }
+}
 </style>
 
 <script type="application/ld+json">
@@ -596,17 +610,45 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   <h3 class="service-price">&pound;150 for 1,500 words</h3>
   <p class="service-price-note">Priced in proportion to the length of the draft.</p>
 
+  <div class="aiisms-wrap">
+  <aside class="aiisms" aria-label="Common AI-isms">
+    <p class="aiisms-title">Common AI-isms</p>
+    <p class="aiisms-h">Phrases</p>
+    <ul>
+      <li>&ldquo;navigate the landscape&rdquo;</li>
+      <li>&ldquo;As a powerful reminder&rdquo;</li>
+      <li>&ldquo;&hellip;and that&rsquo;s something worth celebrating.&rdquo;</li>
+      <li>&ldquo;By doing X, you can Y.&rdquo;</li>
+    </ul>
+    <p class="aiisms-h">Language blips</p>
+    <ul>
+      <li><strong>Mixed metaphors:</strong> &ldquo;navigating the tapestry,&rdquo; &ldquo;unlocking the landscape.&rdquo;</li>
+      <li><strong>Literal translations or odd collocations:</strong> phrases that make grammatical sense but no one would actually say them</li>
+    </ul>
+    <p class="aiisms-h">Hallucinations</p>
+    <ul>
+      <li>Made-up stuff like statistics, dates, quotes, claims, testimonials</li>
+      <li>Misattributed quotes</li>
+      <li><strong>Outdated information:</strong> prices, job titles, laws and product details stuck at the model&rsquo;s training cutoff.</li>
+    </ul>
+    <p class="aiisms-h">Logic and structure</p>
+    <ul>
+      <li><strong>Contradictions across a long piece:</strong> it says one thing in paragraph two and the opposite in paragraph eight.</li>
+      <li><strong>False balance:</strong> it hedges everything (&ldquo;some say X, others say Y&rdquo;) when the piece needs a clear position.</li>
+    </ul>
+  </aside>
   <h2 class="skel-heading">Things I will look at</h2>
   <ul class="service-list">
     <li><strong>The voice.</strong> Does the text sound like you/your brand? Does it reflect your values?</li>
     <li><strong>Factual accuracy.</strong> Are the facts, figures and quotes correct, and are the sources real? (AI tools hallucinate and often make things up.)</li>
     <li><strong>Clarity.</strong> Could the message be distilled and/or expressed more clearly and concisely? I'll remove filler words and unnecessary waffle.</li>
-    <li><strong>AI-isms and clich&eacute;s.</strong> I will remove telltale signs of AI-written text &mdash; terms like "navigate the landscape" and "it's not just X, it's Y".</li>
+    <li><strong>AI-isms and clich&eacute;s.</strong> I will remove telltale signs of AI-written text, terms like "navigate the landscape" and "it's not just X, it's Y".</li>
     <li><strong>Persuasiveness.</strong> I'll shape the copy into a persuasive argument that leads the reader towards a decision.</li>
     <li><strong>Audience.</strong> Is it written specifically for your customers and clients, and does it speak to their desires and interests?</li>
     <li><strong>SEO tactics.</strong> Are you using SEO keywords, headings and meta descriptions correctly?</li>
     <li><strong>Call to action.</strong> Is your call to action clear and easy to find?</li>
   </ul>
+  </div>
 
   <h2 class="skel-heading">Why work with me?</h2>
   <div class="skel-body">
