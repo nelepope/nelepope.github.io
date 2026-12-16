@@ -450,6 +450,34 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 .service-list a:hover,
 .about-body a:hover,
 .skel-intro a:hover { opacity: 0.7; }
+/* PACKAGES */
+.pkg-section { max-width: 1180px; }
+.pkg-section > .skel-body, .pkg-section > .skel-label, .pkg-section > .skel-heading { max-width: 900px; margin-left: auto; margin-right: auto; }
+.pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2.25rem 0 3rem; align-items: stretch; }
+.pkg-wide { grid-column: span 2; }
+.pkg { display: flex; flex-direction: column; background: var(--paper-warm); border: 0.5px solid var(--rule); padding: 1.9rem 1.7rem 1.6rem; font-size: 0.94rem; line-height: 1.7; color: var(--ink); }
+.pkg p + p, .pkg p + ul, .pkg ul + p { margin-top: 0.9em; }
+.pkg > .form-submit { margin-top: auto; padding-top: 1.5rem; align-self: flex-start; text-decoration: none; }
+.pkg-popular { border: 1px solid var(--coral); }
+.pkg-badge { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--coral); margin-bottom: 0.6rem; }
+.pkg-name { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.25; color: var(--headline-deep); margin-bottom: 0.5rem; }
+.pkg-tier { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1.15rem; color: var(--headline-deep); margin: 0 0 0.2rem; }
+.pkg-price { font-weight: 500; color: var(--ink); margin-bottom: 0.4rem; }
+.pkg-price span { font-weight: 400; color: var(--ink-mid); }
+.pkg-h { font-weight: 500; }
+.pkg-good { font-style: italic; color: var(--ink-mid); }
+.pkg-list { list-style: none; margin: 0.4em 0 0; padding: 0; }
+.pkg-list li { position: relative; padding-left: 1.2em; }
+.pkg-list li + li { margin-top: 0.35em; }
+.pkg-list li::before { content: ''; position: absolute; left: 0.15em; top: 0.72em; width: 0.32em; height: 0.32em; border-radius: 50%; background: var(--coral); }
+.pkg-list strong, .pkg strong { font-weight: 500; }
+.pkg-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 0.5px solid var(--rule); }
+.pkg-small .pkg-name { margin-top: 2.25rem; }
+.pkg-small .pkg-name:first-child { margin-top: 0; }
+.pkg-small .form-submit { text-decoration: none; }
+:root[data-theme="dark"] .pkg-name, :root[data-theme="dark"] .pkg-tier { color: var(--ink); }
+@media (max-width: 980px) { .pkg-grid { grid-template-columns: 1fr 1fr; } .pkg-wide { grid-column: span 2; } }
+@media (max-width: 680px) { .pkg-grid { grid-template-columns: 1fr; } .pkg-wide { grid-column: auto; } .pkg-tiers { grid-template-columns: 1fr; } .pkg { padding: 1.5rem 1.25rem 1.4rem; } }
 </style>
 <script type="application/ld+json">
 {
@@ -613,6 +641,86 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
       <li>Do you know your website content needs work, but it feels overwhelming?</li>
     </ul>
     <p>I can help! I&rsquo;m a freelance SEO copywriter and content writer for small businesses in the UK. I&rsquo;ll make sure your website is clear, in your own voice and that your customers find you.</p>
+  </div>
+</section>
+
+<section class="skel-section pkg-section" id="packages">
+  <p class="skel-label">Prices</p>
+  <h2 class="skel-heading">SEO copywriting packages</h2>
+  <div class="skel-body">
+    <p>No two websites are the same. One might be three tidy pages, another a twelve-page tangle that&rsquo;s been added to since 2014. So these are starting prices. Tell me about yours and I&rsquo;ll give you a fixed quote before we begin. No surprises halfway through.</p>
+  </div>
+  <!-- "Get a quote" and "Book a consultation" go to the booking box and form below. Its Calendly link is the 20-minute call, not a paid hourly consultation. -->
+  <div class="pkg-grid">
+    <article class="pkg">
+      <h3 class="pkg-name">Basic SEO</h3>
+      <p class="pkg-price">From &pound;650</p>
+      <p><strong>For:</strong> small businesses with a website they&rsquo;re happy with, that just isn&rsquo;t being found.</p>
+      <p>Your words stay where they are. What changes is how clearly Google understands them. Think of a shop with a lovely window, on a street nobody walks down. I&rsquo;ll work out what&rsquo;s holding your site back, fix what&rsquo;s fixable, and make sure your pages match the phrases your customers are actually searching for.</p>
+      <p class="pkg-h">What I&rsquo;ll take care of:</p>
+      <ul class="pkg-list"><li>Keyword research, so your pages target the searches that bring in customers</li><li>New page titles and meta descriptions (the headline and summary people see in Google) for up to 10 pages</li><li>Clearer headings, image alt text and links between your pages</li><li>Google Search Console and sitemap setup, so Google can find every page you want people to see</li><li>Schema markup, the behind-the-scenes code that tells Google your address, opening hours and services</li><li>A mobile check and broken link fixes</li><li>A page speed review, with clear recommendations for anything that&rsquo;s slowing you down</li></ul>
+      <p class="pkg-good">Good for: getting the basics right without starting from scratch.</p>
+      <p><strong>Want me to look after it afterwards?</strong> Ongoing SEO from &pound;595 a month.</p>
+      <a class="form-submit" href="#enquire">Get a quote</a>
+    </article>
+    <article class="pkg pkg-popular">
+      <p class="pkg-badge">Most popular</p>
+      <h3 class="pkg-name">Complete SEO copywriting</h3>
+      <p class="pkg-price">From &pound;2,850, or &pound;995 a month for 6 months <span>(including ongoing SEO)</span></p>
+      <p><strong>For:</strong> small businesses launching a new website, or whose current one needs a revamp.</p>
+      <p>This is your website rewritten. I&rsquo;ll get to know your business and the people you serve, then write copy that sounds like you, answers what your customers are searching for, and gives them a reason to get in touch.</p>
+      <p class="pkg-h">What I&rsquo;ll take care of:</p>
+      <ul class="pkg-list"><li>Everything in Basic SEO, including keyword research, technical setup and schema markup</li><li>Up to 5 pages of new website copy, with page titles, meta descriptions, headings and internal links</li><li>Local SEO, so you show up when people nearby search for what you do</li><li>An FAQ section built from the questions your customers actually ask</li><li>2 SEO articles to get you started</li><li>A 30-minute handover call, so you know what&rsquo;s been done and why</li></ul>
+      <p class="pkg-good">Good for: launching a new website, or revamping the one you&rsquo;ve got.</p>
+      <p><strong>Want your site to keep growing?</strong> Ongoing SEO from &pound;595 a month. Already included if you choose the monthly plan.</p>
+      <a class="form-submit" href="#enquire">Get a quote</a>
+    </article>
+    <article class="pkg">
+      <h3 class="pkg-name">We do SEO together</h3>
+      <p class="pkg-price">From &pound;75 an hour</p>
+      <p><strong>For:</strong> owners who&rsquo;d rather do it themselves, or aren&rsquo;t ready for a full package.</p>
+      <p>You know your business. I know what Google wants. On a video call, we go through your site together. I&rsquo;ll show you what&rsquo;s holding it back and how to fix it, in plain English. You leave with a to-do list, most important first.</p>
+      <p class="pkg-h">What we can cover:</p>
+      <ul class="pkg-list"><li>What&rsquo;s stopping you being found</li><li>The phrases your customers search for</li><li>Page titles, meta descriptions and headings</li><li>Setting up Search Console and Google Business Profile</li><li>Feedback on copy you&rsquo;ve written</li><li>What your Search Console figures mean</li></ul>
+      <p class="pkg-h">Prices:</p>
+      <ul class="pkg-list"><li><strong>1 hour:</strong> &pound;75</li><li><strong>3 hours:</strong> &pound;200</li><li><strong>5 hours:</strong> &pound;300</li></ul>
+      <p>One hour shows you where to start. Bundles let you work through your site step by step, with me checking along the way.</p>
+      <p class="pkg-good">Good for: doing it yourself, with someone in your corner.</p>
+      <a class="form-submit" href="#enquire">Book a consultation</a>
+    </article>
+    <article class="pkg pkg-wide">
+      <h3 class="pkg-name">Ongoing SEO</h3>
+      <p><strong>For:</strong> businesses that want their website to keep bringing in new customers, month after month.</p>
+      <p>SEO isn&rsquo;t a one-off job. Every new article is another way for customers to find you, and every month brings something to fix, update or improve. I&rsquo;ll keep doing both, so you don&rsquo;t have to think about it.</p>
+      <div class="pkg-tiers">
+        <div>
+          <h4 class="pkg-tier">Ongoing SEO</h4>
+          <p class="pkg-price">From &pound;595 a month</p>
+          <ul class="pkg-list"><li>1 SEO article a month (800 to 1,000 words)</li><li>A monthly check of your Search Console data</li><li>Fixing broken links and any errors Google has flagged</li><li>Tweaking page titles and meta descriptions on pages that aren&rsquo;t getting clicks</li><li>Keeping your Google Business Profile up to date</li><li>A short monthly report on what&rsquo;s changed</li></ul>
+          <p class="pkg-good">Good for: steady growth on a sensible budget.</p>
+        </div>
+        <div>
+          <h4 class="pkg-tier">Ongoing SEO Plus</h4>
+          <p class="pkg-price">From &pound;995 a month</p>
+          <ul class="pkg-list"><li>Everything in Ongoing SEO</li><li>2 SEO articles a month instead of 1</li><li>Refreshing one older page each month</li><li>Research into new searches you could show up for</li><li>A 30-minute monthly call to plan what&rsquo;s next</li></ul>
+          <p class="pkg-good">Good for: businesses that want to grow faster, with someone properly in charge of their SEO.</p>
+        </div>
+      </div>
+      <a class="form-submit" href="#enquire">Get a quote</a>
+    </article>
+    <article class="pkg">
+      <h3 class="pkg-name">Extras</h3>
+      <p>Already know what you need? These can be booked on their own, or added to any package.</p>
+      <ul class="pkg-list"><li><strong>Extra website page: &pound;300.</strong> A new or rewritten page with keyword research, page title, meta description and headings. <em>Homepage: &pound;500.</em></li><li><strong>SEO article: &pound;425.</strong> 800 to 1,000 words on a topic your customers are searching for, with keyword research, page title and meta description included.</li></ul>
+      <a class="form-submit" href="#enquire">Get a quote</a>
+    </article>
+  </div>
+  <div class="skel-body pkg-small">
+    <h3 class="pkg-name">The small print, in large print</h3>
+    <ul class="pkg-list"><li>No VAT to add. The price you see is the price you pay.</li><li>50% upfront and 50% on delivery. Monthly plans are paid monthly in advance.</li><li>Two rounds of changes included.</li><li>The Complete SEO copywriting monthly plan has a 6-month minimum. After that, it rolls on monthly and either of us can stop with a month&rsquo;s notice.</li><li>To do the work, I&rsquo;ll need access to your website, Google Search Console and Google Business Profile.</li><li>I can&rsquo;t promise you the top spot on Google. Nobody honestly can, and anyone who does is selling something. What I can promise is a website that gives you the best chance of getting there, and sounds like you when people arrive.</li></ul>
+    <h3 class="pkg-name">Not sure which you need?</h3>
+    <p>Book an hour and I&rsquo;ll tell you.</p>
+    <a class="form-submit" href="#enquire">Book a consultation</a>
   </div>
 </section>
 
