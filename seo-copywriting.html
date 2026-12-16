@@ -60,7 +60,7 @@
   --sans: 'Jost', sans-serif;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
-html { font-size: 16px; scroll-behavior: smooth; }
+html { font-size: 16px; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   background-color: var(--paper);
   color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.7; min-height: 100vh;
@@ -486,6 +486,23 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 :root[data-theme="dark"] .pkg-name, :root[data-theme="dark"] .pkg-tier { color: var(--ink); }
 @media (max-width: 980px) { .pkg-grid { grid-template-columns: 1fr 1fr; } .pkg-wide { grid-column: span 2; } }
 @media (max-width: 680px) { .pkg-grid { grid-template-columns: 1fr; } .pkg-wide { grid-column: auto; } .pkg-tiers { grid-template-columns: 1fr; } .pkg { padding: 1.5rem 1.25rem 1.4rem; } }
+.service-intro { max-width: 680px; margin: 0 0 4rem; }
+.service-intro p { position: relative; padding-left: 1.9rem; font-family: var(--sans); font-weight: 300; font-size: clamp(0.95rem, 1.55vw, 1.25rem); line-height: 1.55; color: var(--ink-mid); margin-bottom: 1.05rem; }
+.service-intro p::before { content: '\2192'; position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 0.8em; line-height: 1.75; color: var(--headline); }
+.service-intro p:last-child { margin-bottom: 0; }
+@media (max-width: 560px) { .service-intro { margin-bottom: 2.75rem; } }
+/* LEFT-HAND MENU */
+.seo-toc { display: none; }
+@media (min-width: 1200px) {
+  main { padding-left: 12rem; }
+  .seo-toc { display: block; position: fixed; top: 7.5rem; left: max(var(--gutter), calc((100vw - 1180px - 12rem) / 2)); width: 10rem; z-index: 5; }
+}
+.seo-toc-title { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.6rem; }
+.seo-toc ol { list-style: none; margin: 0; padding: 0; border-left: 0.5px solid var(--rule); }
+.seo-toc a { display: block; padding: 0.35rem 0 0.35rem 1rem; margin-left: -0.5px; border-left: 1px solid transparent; font-size: 0.85rem; line-height: 1.4; color: var(--ink-mid); text-decoration: none; }
+.seo-toc a:hover { color: var(--headline); }
+.seo-toc a.active { color: var(--headline); border-left-color: var(--headline); }
+:root[data-theme="dark"] .seo-toc a:hover, :root[data-theme="dark"] .seo-toc a.active { color: var(--coral); border-left-color: var(--coral); }
 </style>
 <script type="application/ld+json">
 {
@@ -641,13 +658,13 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
 </div>
 
 <section class="skel-section">
+  <div class="service-intro">
+    <p>Do you know you need to do the SEO thing, but you&rsquo;re not sure where to start?</p>
+    <p>Does your website fail to bring in enquiries?</p>
+    <p>When local people search for your services, do they find someone else&rsquo;s business?</p>
+    <p>Do you know your website content needs work, but it feels overwhelming?</p>
+  </div>
   <div class="skel-body">
-    <ul class="skel-questions">
-      <li>Do you know you need to do the SEO thing, but you&rsquo;re not sure where to start?</li>
-      <li>Does your website fail to bring in enquiries?</li>
-      <li>When local people search for your services, do they find someone else&rsquo;s business?</li>
-      <li>Do you know your website content needs work, but it feels overwhelming?</li>
-    </ul>
     <p>I can help! I&rsquo;m a freelance SEO copywriter and content writer for small businesses in the UK. I&rsquo;ll make sure your website is clear, in your own voice and that your customers find you.</p>
   </div>
 </section>
@@ -721,15 +738,13 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
     </article>
   </div>
   <div class="skel-body pkg-small">
-    <h3 class="pkg-name">The small print, in large print</h3>
-    <ul class="pkg-list"><li>No VAT to add. The price you see is the price you pay.</li><li>50% upfront and 50% on delivery. Monthly plans are paid monthly in advance.</li><li>Two rounds of changes included.</li><li>The Complete SEO copywriting monthly plan has a 6-month minimum. After that, it rolls on monthly and either of us can stop with a month&rsquo;s notice.</li><li>To do the work, I&rsquo;ll need access to your website, Google Search Console and Google Business Profile.</li><li>I can&rsquo;t promise you the top spot on Google. Nobody honestly can, and anyone who does is selling something. What I can promise is a website that gives you the best chance of getting there, and sounds like you when people arrive.</li></ul>
     <h3 class="pkg-name">Not sure which you need?</h3>
     <p>Book an hour and I&rsquo;ll tell you.</p>
     <a class="form-submit" href="#enquire">Book a consultation</a>
   </div>
 </section>
 
-<section class="skel-section">
+<section class="skel-section" id="what-is-seo">
   <p class="skel-label">What it is</p>
   <h2 class="skel-heading">What is SEO?</h2>
   <div class="skel-body">
@@ -738,7 +753,7 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   </div>
 </section>
 
-<section class="skel-section">
+<section class="skel-section" id="on-page">
   <p class="skel-label">What I do</p>
   <h2 class="skel-heading">On-page SEO</h2>
   <p class="skel-sub">The bits your visitors see.</p>
@@ -756,7 +771,7 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   </div>
 </section>
 
-<section class="skel-section">
+<section class="skel-section" id="technical">
   <p class="skel-label">What I do</p>
   <h2 class="skel-heading">Technical SEO</h2>
   <p class="skel-sub">The behind-the-scenes stuff that helps Google find and understand your site.</p>
@@ -845,6 +860,38 @@ body > footer p { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.
   </form>
   </div>
 </section>
+
+<section class="skel-section" id="small-print">
+  <h2 class="skel-heading">The small print, in large print</h2>
+  <div class="skel-body">
+    <ul class="pkg-list"><li>No VAT to add. The price you see is the price you pay.</li><li>50% upfront and 50% on delivery. Monthly plans are paid monthly in advance.</li><li>Two rounds of changes included.</li><li>The Complete SEO copywriting monthly plan has a 6-month minimum. After that, it rolls on monthly and either of us can stop with a month&rsquo;s notice.</li><li>To do the work, I&rsquo;ll need access to your website, Google Search Console and Google Business Profile.</li><li>I can&rsquo;t promise you the top spot on Google. Nobody honestly can, and anyone who does is selling something. What I can promise is a website that gives you the best chance of getting there, and sounds like you when people arrive.</li></ul>
+  </div>
+</section>
+<nav class="seo-toc" id="seoToc" aria-label="On this page">
+  <p class="seo-toc-title">On this page</p>
+  <ol>
+    <li><a href="#packages">Packages and prices</a></li>
+    <li><a href="#what-is-seo">What is SEO?</a></li>
+    <li><a href="#on-page">On-page SEO</a></li>
+    <li><a href="#technical">Technical SEO</a></li>
+    <li><a href="#faq">Questions</a></li>
+    <li><a href="#enquire">Get in touch</a></li>
+    <li><a href="#small-print">The small print</a></li>
+  </ol>
+</nav>
+<script>
+  // Highlights the section you're reading in the left-hand menu.
+  (() => {
+    const links = [...document.querySelectorAll('#seoToc a')];
+    const pick = () => {
+      let cur = links[0];
+      for (const a of links) { const t = document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < innerHeight * 0.35) cur = a; }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = links[links.length - 1];
+      links.forEach(a => a.classList.toggle('active', a === cur));
+    };
+    addEventListener('scroll', pick, { passive: true }); addEventListener('load', pick); pick();
+  })();
+</script>
 </main>
 
 <footer>
